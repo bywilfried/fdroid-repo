@@ -16,7 +16,10 @@
     ],
     "graphics": {
       "directory": "fastlane/metadata/android/en-US/images"
-    }
+    },
+    "historyPatterns": [
+      "Prime-Launcher-Release[-.]v[0-9.]+\\.apk"
+    ]
   },
   {
     "repo": "bywilfried/Horloge-Android",
@@ -46,7 +49,10 @@
     ],
     "graphics": {
       "directory": "metadata/en-US/images"
-    }
+    },
+    "historyPatterns": [
+      "NotiFlow-app-release\\.apk"
+    ]
   },
   {
     "repo": "bywilfried/Spliit-Cloud-Companion",

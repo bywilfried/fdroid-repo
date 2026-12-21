@@ -67,6 +67,34 @@ def candidates(app):
     return app, release, asset, rule
 
 
+
+def historical_candidates(selected):
+    """Select published, non-prerelease APKs; inspect actual package/signer before inclusion."""
+    result = []
+    for app, latest_release, _, latest_rule in selected:
+        patterns = [rule["pattern"] for rule in app["assets"]] + app.get("historyPatterns", [])
+        page = 1
+        while True:
+            api = "https://api.github.com/repos/" + app["repo"] + f"/releases?per_page=100&page={page}"
+            releases = json.loads(get(api, api=True))
+            for release in releases:
+                if release["id"] == latest_release["id"] or release["draft"] or release["prerelease"]:
+                    continue
+                assets = [asset for asset in release["assets"] if asset["state"] == "uploaded"
+                          and any(re.fullmatch(pattern, asset["name"]) for pattern in patterns)]
+                if len(assets) != 1:
+                    summary(f"Skipping historical release {app['repo']} {release['tag_name']}: no unique matching APK")
+                    continue
+                asset = assets[0]
+                parsed = urllib.parse.urlsplit(asset["browser_download_url"])
+                if parsed.scheme != "https" or parsed.netloc != "github.com" or not parsed.path.lower().startswith(("/"+app["repo"]+"/releases/download/").lower()):
+                    raise RuntimeError("Unexpected historical download URL")
+                result.append((app, release, asset, dict(latest_rule, historical=True)))
+            if len(releases) < 100:
+                break
+            page += 1
+    return result
+
 def github_contents(app, path, optional=False):
     endpoint = "https://api.github.com/repos/" + app["repo"] + "/contents/" + urllib.parse.quote(path, safe="/") + "?ref=main"
     try:
@@ -140,48 +168,77 @@ def write_icon(path):
 
 def inspect(candidates_list, repo, graphics):
     records = []
+    latest = {}
+    seen = set()
     summary("## Official release APK verification")
     for app, release, asset, rule in candidates_list:
+        historical = rule.get("historical", False)
+        label = app["repo"] + " " + release["tag_name"]
         data = get(asset["browser_download_url"])
         digest = sha(data)
         if len(data) != asset["size"] or (asset.get("digest") and asset["digest"] != "sha256:"+digest):
             raise RuntimeError("Release asset size/hash mismatch: " + asset["name"])
         temp = repo / "incoming.apk"
         temp.write_bytes(data)
-        cert = run(tool("apksigner"), "verify", "--print-certs", str(temp))
-        fingerprints = re.findall(r"^Signer #\d+ certificate SHA-256 digest: ([0-9a-fA-F]+)$", cert, re.M)
-        if not fingerprints:
-            raise RuntimeError("No verified signing certificate")
-        fingerprints = [fp.lower() for fp in fingerprints]
-        expected = rule.get("signer_sha256")
-        if expected and expected.lower().replace(":","") not in fingerprints:
-            raise RuntimeError("Unexpected certificate for " + app["repo"])
-        badging = run(tool("aapt"), "dump", "badging", str(temp))
-        pkg = re.search(r"^package: name='([^']+)' versionCode='(\d+)' versionName='([^']*)'", badging, re.M)
-        if not pkg or pkg[1] != rule["package"] or "application-debuggable" in badging:
-            raise RuntimeError("Unexpected package ID or debug APK: " + asset["name"] + "\n" + badging[:300])
-        if re.search(r"(?i)(?:^|[-_.\s])(?:dev|debug|nightly|alpha|beta|rc)(?:$|[-_.\s\d])", pkg[3]):
-            raise RuntimeError("Non-release version: " + pkg[3])
+        try:
+            cert = run(tool("apksigner"), "verify", "--print-certs", str(temp))
+            fingerprints = re.findall(r"^Signer #\d+ certificate SHA-256 digest: ([0-9a-fA-F]+)$", cert, re.M)
+            if not fingerprints:
+                raise ValueError("No verified signing certificate")
+            fingerprints = sorted(fp.lower() for fp in fingerprints)
+            expected = rule.get("signer_sha256")
+            if expected and expected.lower().replace(":","") not in fingerprints:
+                raise ValueError("Unexpected certificate")
+            badging = run(tool("aapt"), "dump", "badging", str(temp))
+            pkg = re.search(r"^package: name='([^']+)' versionCode='(\d+)' versionName='([^']*)'", badging, re.M)
+            if not pkg or pkg[1] != rule["package"] or "application-debuggable" in badging:
+                raise ValueError("Different package ID or debug APK" + (": " + pkg[1] if pkg else ""))
+            if re.search(r"(?i)(?:^|[-_.\s])(?:dev|debug|nightly|alpha|beta|rc)(?:$|[-_.\s\d])", pkg[3]):
+                raise ValueError("Non-release version: " + pkg[3])
+            if historical:
+                current = latest[app["repo"]]
+                if fingerprints != current["signers"]:
+                    raise ValueError("Different signing certificate")
+                if int(pkg[2]) >= current["versionCode"] or (pkg[1],int(pkg[2])) in seen:
+                    raise ValueError("Duplicate or non-older versionCode")
+        except (ValueError, subprocess.CalledProcessError) as error:
+            temp.unlink(missing_ok=True)
+            if not historical:
+                raise
+            summary(f"- Skipped historical APK {label}: {error}")
+            continue
         name = f"{pkg[1]}_{pkg[2]}_{digest[:12]}.apk"
-        # Include the hash in the URL so replacing a GitHub asset cannot silently reuse a repo path.
         temp.rename(repo / name)
-        stage_graphics(app, pkg[1], graphics[app["repo"]], repo)
-        meta = {"Name": app["name"], "Summary": app["summary"], "Description": app["description"],
-                "SourceCode": "https://github.com/" + app["repo"],
-                "IssueTracker": "https://github.com/" + app["repo"] + "/issues",
-                "WebSite": "https://github.com/" + app["repo"],
-                "AutoName": app["name"], "CurrentVersion": pkg[3], "CurrentVersionCode": int(pkg[2])}
-        (WORK / "metadata" / (pkg[1] + ".yml")).write_text(json.dumps(meta, ensure_ascii=False))
+        record = {"package":pkg[1], "versionCode":int(pkg[2]), "versionName":pkg[3], "name":name,
+                  "sha256":digest, "size":len(data), "url":asset["browser_download_url"], "signers":fingerprints,
+                  "repository":app["repo"], "tag":release["tag_name"]}
+        if not historical:
+            stage_graphics(app, pkg[1], graphics[app["repo"]], repo)
+            meta = {"Name": app["name"], "Summary": app["summary"], "Description": app["description"],
+                    "AuthorName":"by Wilfried", "AuthorWebSite":"https://apps.bywilfried.fr",
+                    "SourceCode": "https://github.com/" + app["repo"],
+                    "IssueTracker": "https://github.com/" + app["repo"] + "/issues",
+                    "WebSite": "https://github.com/" + app["repo"],
+                    "AutoName": app["name"], "CurrentVersion": pkg[3], "CurrentVersionCode": int(pkg[2])}
+            (WORK / "metadata" / (pkg[1] + ".yml")).write_text(json.dumps(meta, ensure_ascii=False))
+            latest[app["repo"]] = record
         release_notes = (release.get("body") or "").strip()
         if release_notes:
             notes = WORK / "metadata" / pkg[1] / "en-US" / "changelogs"
             notes.mkdir(parents=True, exist_ok=True)
             (notes / (pkg[2] + ".txt")).write_text(release_notes[:500], encoding="utf-8")
-        records.append({"package":pkg[1], "versionCode":int(pkg[2]), "versionName":pkg[3], "name":name,
-                        "sha256":digest, "size":len(data), "url":asset["browser_download_url"], "signers":fingerprints,
-                        "repository":app["repo"], "tag":release["tag_name"]})
-        summary(f"- **{app['name']}**: {pkg[3]} ({pkg[1]}) — signer SHA-256: " + ", ".join(fingerprints))
+        records.append(record)
+        seen.add((pkg[1],int(pkg[2])))
+        summary(f"- **{app['name']}**: {pkg[3]} ({pkg[1]}) — " + ("historical release" if historical else "latest release") + " — signer SHA-256: " + ", ".join(fingerprints))
     return records
+
+def latest_per_repo(records):
+    result = {}
+    for record in records:
+        name = record["repository"]
+        if name not in result or record["versionCode"] > result[name]["versionCode"]:
+            result[name] = record
+    return result
 
 def main():
     shutil.rmtree(WORK, ignore_errors=True)
@@ -191,6 +248,7 @@ def main():
     (WORK / "metadata").mkdir()
     apps = json.loads(APP_FILE.read_text())
     selected = [candidates(app) for app in apps]
+    selected.extend(historical_candidates(selected))
     graphics = {app['repo']:discover_graphics(app) for app in apps}
     url = os.getenv("FDROID_REPO_URL", "").rstrip("/")
     if url and (not url.startswith("https://") or urllib.parse.urlsplit(url).path != "/fdroid/repo"):
@@ -214,14 +272,18 @@ def main():
     records = inspect(selected, repo, graphics)
     # Verify continuity against the last published catalogue. A changed package ID is a new Android app.
     if previous:
-        by_repo = {record["repository"]:record for record in previous.get("apks",[])}
-        for record in records:
+        by_repo = latest_per_repo(previous.get("apks",[]))
+        for record in latest_per_repo(records).values():
             old = by_repo.get(record["repository"])
-            if old and (old["package"] != record["package"] or old["signers"] != record["signers"]):
+            if old and (old["package"] != record["package"] or sorted(old["signers"]) != record["signers"]):
                 raise RuntimeError("Package/signer changed for " + record["repository"] + "; review and explicitly migrate the published catalogue.")
-            if old and (record["versionCode"] < old["versionCode"] or
-                        (record["versionCode"] == old["versionCode"] and record["sha256"] != old["sha256"])):
-                raise RuntimeError("Version downgrade or replaced APK without a new versionCode: " + record["repository"])
+            if old and record["versionCode"] < old["versionCode"]:
+                raise RuntimeError("Version downgrade: " + record["repository"])
+        previous_versions = {(r["package"],r["versionCode"]):r["sha256"] for r in previous.get("apks",[])}
+        for record in records:
+            old_digest = previous_versions.get((record["package"],record["versionCode"]))
+            if old_digest and old_digest != record["sha256"]:
+                raise RuntimeError("Replaced APK without a new versionCode: "+record["repository"]+" "+record["versionName"])
     key_b64 = os.getenv("FDROID_KEYSTORE_BASE64")
     password = os.getenv("FDROID_KEYSTORE_PASSWORD")
     if not (url and key_b64 and password):
@@ -262,6 +324,8 @@ def main():
         raise RuntimeError("Index and verified APK set differ")
     for record in records:
         metadata = index['packages'][record['package']]['metadata']
+        if metadata.get('authorName') != 'by Wilfried':
+            raise RuntimeError('Missing signed author name: ' + record['package'])
         if not metadata.get('icon'):
             raise RuntimeError('Missing signed store icon: ' + record['package'])
         expected_screenshots = sum(i['destination'].startswith('phoneScreenshots/') for i in graphics[record['repository']])
@@ -277,7 +341,7 @@ def main():
     (target / "catalog-manifest.json").write_text(json.dumps({"source":stamp,"apks":records,"repoFingerprint":repo_fingerprint},indent=2))
     link = html.escape(url + "?fingerprint=" + repo_fingerprint)
     summary("Repository fingerprint: " + repo_fingerprint)
-    items = "".join("<li>"+html.escape(r["repository"].split("/")[-1])+" "+html.escape(r["versionName"])+"</li>" for r in records)
+    items = "".join("<li>"+html.escape(r["repository"].split("/")[-1])+" "+html.escape(r["versionName"])+"</li>" for r in latest_per_repo(records).values())
     page = f'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>by Wilfried Apps</title><h1>by Wilfried Apps</h1><p>Add this repository to your F-Droid client:</p><p><a href="{link}">{link}</a></p><ul>{items}</ul></html>'
     (PUBLIC / "index.html").write_text(page)
     (target / "index.html").write_text(page)
