@@ -41,9 +41,9 @@ Only the latest release of each app is indexed initially. Package IDs and signin
    - `FDROID_KEYSTORE_PASSWORD`: the chosen password.
    - `NETLIFY_AUTH_TOKEN`: a Netlify access token authorized for the dedicated site. Treat it as sensitive.
 5. In [Actions](https://github.com/bywilfried/fdroid-repo/actions), run **Synchronize official releases** with `publish` unchecked. Without signing secrets it performs APK verification only; with all required settings it builds, deploys to a draft URL and verifies every APK redirect against the signed catalogue. Check the logs and signing fingerprints.
-6. Run again with `publish` checked to publish to production; the scheduled hourly synchronization will then check official releases automatically. Change detection skips deployment when the published manifest is unchanged, avoiding unnecessary Netlify deploys.
+6. Run again with `publish` checked to publish to production; then set the GitHub Actions variable `FDROID_AUTO_PUBLISH` to `true` to enable scheduled hourly publication. Change detection skips deployment when the published manifest is unchanged, avoiding unnecessary Netlify deploys.
 
-Users should add the canonical repo URL to F-Droid. Verify the repository fingerprint before sharing it, e.g. with `keytool -list -v -keystore repo.jks -alias fdroidrepo`. Test adding the repository and installing/updating an app in F-Droid and Droid-ify on a device: HTTP redirects are not yet verified with every Android client. If a client cannot follow redirects, a conventional APK mirror may be needed.
+The published page contains the repository URL including its signing fingerprint. Users should add this URL to F-Droid. Verify the repository fingerprint before sharing it, e.g. with `keytool -list -v -keystore repo.jks -alias fdroidrepo`. Test adding the repository and installing/updating an app in F-Droid and Droid-ify on a device: HTTP redirects are not yet verified with every Android client. If a client cannot follow redirects, a conventional APK mirror may be needed.
 
 No changes are required in the four application repositories. Modify `apps.json` to add new apps or adjust official asset patterns. A signed static site artifact is available when the signing secrets and URL are set; it may also be deployed manually to Netlify.
 

@@ -147,7 +147,10 @@ def main():
     if url:
         try:
             previous = json.loads(get(url + "/catalog-manifest.json"))
-        except (urllib.error.URLError, ValueError):
+        except urllib.error.HTTPError as error:
+            if error.code != 404:
+                raise
+            # A new dedicated Netlify site has no catalogue yet.
             pass
     if previous and previous.get("source") == stamp and os.getenv("FORCE_SYNC") != "true":
         summary("No release or configuration changes. Skipping publication.")
@@ -182,6 +185,9 @@ def main():
     cfg.chmod(0o600)
     write_icon(repo / "icons" / "icon.png")
     try:
+        certificate = subprocess.check_output(["keytool","-exportcert","-keystore",str(key),
+                                               "-alias","fdroidrepo","-storepass:env","FDROID_KEYSTORE_PASSWORD"])
+        repo_fingerprint = sha(certificate).upper()
         subprocess.run(["fdroid","update","--create-metadata"],cwd=WORK,check=True)
     finally:
         cfg.unlink(missing_ok=True)
@@ -206,8 +212,9 @@ def main():
         redirects.append("/fdroid/repo/" + r["name"] + " " + r["url"] + " 302")
     (PUBLIC / "_redirects").write_text("\n".join(redirects)+"\n")
     (PUBLIC / "_headers").write_text("/fdroid/repo/*\n  Cache-Control: public, max-age=60\n")
-    (target / "catalog-manifest.json").write_text(json.dumps({"source":stamp,"apks":records},indent=2))
-    link = html.escape(url)
+    (target / "catalog-manifest.json").write_text(json.dumps({"source":stamp,"apks":records,"repoFingerprint":repo_fingerprint},indent=2))
+    link = html.escape(url + "?fingerprint=" + repo_fingerprint)
+    summary("Repository fingerprint: " + repo_fingerprint)
     items = "".join("<li>"+html.escape(r["repository"].split("/")[-1])+" "+html.escape(r["versionName"])+"</li>" for r in records)
     page = f'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>by Wilfried Apps</title><h1>by Wilfried Apps</h1><p>Add this repository to your F-Droid client:</p><p><a href="{link}">{link}</a></p><ul>{items}</ul></html>'
     (PUBLIC / "index.html").write_text(page)
