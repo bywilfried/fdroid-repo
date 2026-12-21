@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       publish:
-        description: Publish to Netlify production (otherwise test a draft)
+        description: Publish catalogue to the dedicated Netlify branch (otherwise build artifact only)
         type: boolean
         default: false
       force:
@@ -29,6 +29,8 @@ jobs:
     if: github.event_name != 'schedule' || vars.FDROID_AUTO_PUBLISH == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    outputs:
+      ready: ${{ steps.catalogue.outputs.ready }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -59,25 +61,67 @@ jobs:
           include-hidden-files: true
           retention-days: 7
           if-no-files-found: error
-      - name: Deploy and verify on Netlify
-        if: steps.catalogue.outputs.ready == 'true'
-        env:
-          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
-          NETLIFY_SITE_ID: ${{ vars.NETLIFY_SITE_ID || '95b12ad8-b60d-40cc-b691-b07962881e0d' }}
-          FDROID_REPO_URL: ${{ vars.FDROID_REPO_URL || 'https://bywilfried-fdroid.netlify.app/fdroid/repo' }}
-          PUBLISH: ${{ (github.event_name == 'schedule' && vars.FDROID_AUTO_PUBLISH == 'true') || inputs.publish == true }}
+  publish:
+    needs: sync
+    if: needs.sync.outputs.ready == 'true' && (github.event_name == 'schedule' || inputs.publish == true)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout deployment verification script
+        uses: actions/checkout@v4
+        with:
+          path: source
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Checkout dedicated static site branch
+        uses: actions/checkout@v4
+        with:
+          ref: netlify
+          path: site
+      - name: Download signed static catalogue
+        uses: actions/download-artifact@v4
+        with:
+          name: fdroid-static-catalogue
+          path: public
+      - name: Publish catalogue to GitHub
         run: |
-          if [ -z "$NETLIFY_AUTH_TOKEN" ] || [ -z "$NETLIFY_SITE_ID" ]; then
-            echo "Netlify not configured; download the signed catalogue artifact for manual deployment."
-            exit 0
+          test -f public/fdroid/repo/entry.jar
+          test -f public/_redirects
+          if find public -type f \( -iname '*.apk' -o -iname '*.jks' -o -iname '*.keystore' -o -iname '*.p12' \) | grep -q .; then
+            echo "Unexpected APK or signing key in public files"
+            exit 1
           fi
-          npm install --global netlify-cli@20
-          netlify deploy --no-build --dir=public --json > "$RUNNER_TEMP/deploy.json"
-          DRAFT_URL=$(jq -er '.deploy_url // .deploy_ssl_url' "$RUNNER_TEMP/deploy.json")
-          python3 scripts/verify_deploy.py "$DRAFT_URL"
-          echo "Draft verified: $DRAFT_URL" >> "$GITHUB_STEP_SUMMARY"
-          if [ "$PUBLISH" = true ]; then
-            netlify deploy --prod --no-build --dir=public
-            python3 scripts/verify_deploy.py "${FDROID_REPO_URL%/fdroid/repo}"
-            echo "Production verified: $FDROID_REPO_URL" >> "$GITHUB_STEP_SUMMARY"
+          rsync -a --delete --exclude='.git' public/ site/
+          printf '[build]\n  publish = "."\n' > site/netlify.toml
+          cd site
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish signed F-Droid catalogue"
+            git push origin HEAD:netlify
+          else
+            echo "Deployment branch is already up to date."
           fi
+      - name: Optional project-specific Netlify build hook
+        env:
+          NETLIFY_BUILD_HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+        run: |
+          if [ -n "$NETLIFY_BUILD_HOOK" ]; then
+            curl -fsS --max-time 30 -X POST -H 'Content-Type: application/json' --data '{}' "$NETLIFY_BUILD_HOOK" >/dev/null
+          fi
+      - name: Verify published index and original GitHub APK downloads
+        env:
+          FDROID_REPO_URL: ${{ vars.FDROID_REPO_URL || 'https://bywilfried-fdroid.netlify.app/fdroid/repo' }}
+        run: |
+          for attempt in $(seq 1 18); do
+            if python3 source/scripts/verify_deploy.py "${FDROID_REPO_URL%/fdroid/repo}"; then
+              echo "Production verified: $FDROID_REPO_URL" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 15
+          done
+          echo "Netlify did not serve the expected catalogue. Check the Netlify project's production branch and deployment logs." >&2
+          exit 1
