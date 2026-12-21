@@ -45,7 +45,7 @@ jobs:
         id: catalogue
         env:
           GH_TOKEN: ${{ github.token }}
-          FDROID_REPO_URL: ${{ vars.FDROID_REPO_URL }}
+          FDROID_REPO_URL: ${{ vars.FDROID_REPO_URL || 'https://bywilfried-fdroid.netlify.app/fdroid/repo' }}
           FDROID_KEYSTORE_BASE64: ${{ secrets.FDROID_KEYSTORE_BASE64 }}
           FDROID_KEYSTORE_PASSWORD: ${{ secrets.FDROID_KEYSTORE_PASSWORD }}
           FORCE_SYNC: ${{ inputs.force || false }}
@@ -63,8 +63,8 @@ jobs:
         if: steps.catalogue.outputs.ready == 'true'
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
-          NETLIFY_SITE_ID: ${{ vars.NETLIFY_SITE_ID }}
-          FDROID_REPO_URL: ${{ vars.FDROID_REPO_URL }}
+          NETLIFY_SITE_ID: ${{ vars.NETLIFY_SITE_ID || '95b12ad8-b60d-40cc-b691-b07962881e0d' }}
+          FDROID_REPO_URL: ${{ vars.FDROID_REPO_URL || 'https://bywilfried-fdroid.netlify.app/fdroid/repo' }}
           PUBLISH: ${{ (github.event_name == 'schedule' && vars.FDROID_AUTO_PUBLISH == 'true') || inputs.publish == true }}
         run: |
           if [ -z "$NETLIFY_AUTH_TOKEN" ] || [ -z "$NETLIFY_SITE_ID" ]; then
