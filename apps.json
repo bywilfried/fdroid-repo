@@ -34,8 +34,9 @@
       }
     ],
     "graphics": {
-      "directory": "fastlane/metadata/android/en-US/images",
-      "releaseIcon": "app/src/main/res/mipmap-xxxhdpi/ic_launcher.png"
+      "directory": "fdroid/metadata/android/en-US/images",
+      "releaseIcon": "app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+      "optionalDirectory": true
     }
   },
   {
