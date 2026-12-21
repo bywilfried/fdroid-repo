@@ -11,7 +11,7 @@ A single GitHub Actions workflow tracks official, published GitHub releases (no 
 
 ## How it works
 
-The workflow selects the latest official release via GitHub's releases API, downloads the APK temporarily, checks its size/digest, signature and Android package, then uses fdroidserver to generate signed indexes. Netlify hosts **only** the static catalogue, icons, and explicit HTTP 302 redirects to the original GitHub release assets. No duplicated APKs are deployed.
+The workflow selects the latest official release via GitHub's releases API, downloads the APK temporarily, checks its size/digest, signature and Android package, then uses fdroidserver to generate signed indexes. Netlify hosts **only** the static catalogue, icons, and explicit HTTP 302 redirects to the original GitHub release assets. No duplicated APKs are deployed. Store icons and phone screenshots are synchronized from each application's public `main` branch (Fastlane / metadata directories), included in the signed index, and checked after deployment. Changes to image Git blob hashes trigger a catalogue refresh even without a new APK release. Spliit Cloud Companion uses its existing `store_icon.png` until Fastlane screenshots are provided.
 
 Only the latest release of each app is indexed initially. Package IDs and signing certificates are checked against the previously published manifest before replacing it. The first run trusts the official GitHub owner and lists the verified fingerprints; optionally pin each known certificate with `signer_sha256` in the matching rule in `apps.json`. Prime's published Release and Stable assets have separate package IDs: switching between them requires intentional migration after initial deployment, not a transparent Android update.
 

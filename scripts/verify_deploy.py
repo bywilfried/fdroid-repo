@@ -24,3 +24,25 @@ for apk in manifest["apks"]:
     if not final.startswith("https://") or len(data)!=apk["size"] or hashlib.sha256(data).hexdigest()!=apk["sha256"]:
         raise RuntimeError("Invalid APK redirect: "+apk["name"])
     print("Verified",apk["package"],apk["versionName"])
+
+def media_files(value):
+    if isinstance(value, dict):
+        if "name" in value and "sha256" in value:
+            yield value
+        else:
+            for child in value.values():
+                yield from media_files(child)
+    elif isinstance(value,list):
+        for child in value:
+            yield from media_files(child)
+index=json.loads((repo/"index-v2.json").read_text())
+for package,details in index["packages"].items():
+    meta=details["metadata"]
+    files=list(media_files(meta.get("icon",{})))+list(media_files(meta.get("screenshots",{})))+list(media_files(meta.get("featureGraphic",{})))
+    if not files:
+        raise RuntimeError("No signed media files for "+package)
+    for info in files:
+        data,_=fetch(base+"/"+info["name"].lstrip("/"))
+        if hashlib.sha256(data).hexdigest()!=info["sha256"]:
+            raise RuntimeError("Invalid deployed graphic: "+info["name"])
+    print("Verified graphics",package,len(files))

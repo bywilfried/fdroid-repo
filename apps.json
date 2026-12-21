@@ -13,7 +13,10 @@
         "pattern": "Prime-Launcher-v[0-9.]+-Stable\\.apk",
         "package": "com.bywilfried.prime.stable"
       }
-    ]
+    ],
+    "graphics": {
+      "directory": "fastlane/metadata/android/en-US/images"
+    }
   },
   {
     "repo": "bywilfried/Horloge-Android",
@@ -25,7 +28,10 @@
         "pattern": "Clock_[0-9.]+-release\\.apk",
         "package": "com.bywilfried.clock"
       }
-    ]
+    ],
+    "graphics": {
+      "directory": "fastlane/metadata/android/en-US/images"
+    }
   },
   {
     "repo": "bywilfried/NotiFlow",
@@ -37,7 +43,10 @@
         "pattern": "NotiFlow-app-release\\.v[0-9.]+\\.apk",
         "package": "com.bywilfried.notiflow"
       }
-    ]
+    ],
+    "graphics": {
+      "directory": "metadata/en-US/images"
+    }
   },
   {
     "repo": "bywilfried/Spliit-Cloud-Companion",
@@ -49,6 +58,11 @@
         "pattern": "app-release\\.apk",
         "package": "cloud.spliit.companion.twa"
       }
-    ]
+    ],
+    "graphics": {
+      "directory": "fastlane/metadata/android/en-US/images",
+      "optionalDirectory": true,
+      "fallbackIcon": "store_icon.png"
+    }
   }
 ]

@@ -66,6 +66,58 @@ def candidates(app):
         raise RuntimeError("Unexpected release URL: " + url)
     return app, release, asset, rule
 
+
+def github_contents(app, path, optional=False):
+    endpoint = "https://api.github.com/repos/" + app["repo"] + "/contents/" + urllib.parse.quote(path, safe="/") + "?ref=main"
+    try:
+        return json.loads(get(endpoint, api=True))
+    except urllib.error.HTTPError as error:
+        if optional and error.code == 404:
+            return []
+        raise
+
+def discover_graphics(app):
+    """Use only the app owner's public store graphics, not test screenshots."""
+    settings = app["graphics"]
+    folder = settings["directory"]
+    entries = github_contents(app, folder, settings.get("optionalDirectory", False))
+    graphics = []
+    def add(entry, destination):
+        if entry["type"] != "file" or not re.fullmatch(r"[a-f0-9]{40}", entry["sha"]):
+            raise RuntimeError("Unexpected graphics source: " + str(entry["path"]))
+        if entry["size"] <= 0 or entry["size"] > 20 * 1024 * 1024:
+            raise RuntimeError("Unexpected graphics size: " + entry["path"])
+        graphics.append({"path":entry["path"], "destination":destination, "sha":entry["sha"], "size":entry["size"]})
+    for item in entries:
+        name = item["name"]
+        if item["type"] == "file" and name in ("icon.png", "featureGraphic.png", "promoGraphic.png"):
+            add(item, name)
+        elif item["type"] == "dir" and name == "phoneScreenshots":
+            for image in sorted(github_contents(app, item["path"]), key=lambda item:item["name"]):
+                if image["type"] == "file" and re.fullmatch(r"[A-Za-z0-9_.-]+\.(png|jpe?g)", image["name"], re.I):
+                    add(image, "phoneScreenshots/" + image["name"])
+    if not any(img["destination"] == "icon.png" for img in graphics):
+        if settings.get("fallbackIcon"):
+            add(github_contents(app, settings["fallbackIcon"]), "icon.png")
+        else:
+            raise RuntimeError("Missing official store icon: " + app["repo"])
+    return sorted(graphics,key=lambda item:item["destination"])
+
+def stage_graphics(app, package, images, repo):
+    """Stage images in fdroidserver's native localized repository structure."""
+    for image in images:
+        url = "https://raw.githubusercontent.com/" + app["repo"] + "/main/" + urllib.parse.quote(image["path"], safe="/")
+        data = get(url)
+        git_sha = hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
+        if len(data) != image["size"] or git_sha != image["sha"]:
+            raise RuntimeError("Graphics changed during sync: " + image["path"])
+        if not (data.startswith(b"\x89PNG\r\n\x1a\n") or data.startswith(b"\xff\xd8\xff")):
+            raise RuntimeError("Invalid image: " + image["path"])
+        target = repo / package / "en-US" / image["destination"]
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+    summary(f"  Store graphics: 1 icon, {sum(i['destination'].startswith('phoneScreenshots/') for i in images)} phone screenshots")
+
 def tool(name):
     sdk = Path(os.environ["ANDROID_HOME"])
     exe = sdk / "build-tools" / "35.0.0" / name
@@ -86,7 +138,7 @@ def write_icon(path):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR",struct.pack(">IIBBBBB",64,64,8,2,0,0,0)) + chunk(b"IDAT",zlib.compress(rows)) + chunk(b"IEND",b""))
 
-def inspect(candidates_list, repo):
+def inspect(candidates_list, repo, graphics):
     records = []
     summary("## Official release APK verification")
     for app, release, asset, rule in candidates_list:
@@ -113,6 +165,7 @@ def inspect(candidates_list, repo):
         name = f"{pkg[1]}_{pkg[2]}_{digest[:12]}.apk"
         # Include the hash in the URL so replacing a GitHub asset cannot silently reuse a repo path.
         temp.rename(repo / name)
+        stage_graphics(app, pkg[1], graphics[app["repo"]], repo)
         meta = {"Name": app["name"], "Summary": app["summary"], "Description": app["description"],
                 "SourceCode": "https://github.com/" + app["repo"],
                 "IssueTracker": "https://github.com/" + app["repo"] + "/issues",
@@ -138,11 +191,13 @@ def main():
     (WORK / "metadata").mkdir()
     apps = json.loads(APP_FILE.read_text())
     selected = [candidates(app) for app in apps]
+    graphics = {app['repo']:discover_graphics(app) for app in apps}
     url = os.getenv("FDROID_REPO_URL", "").rstrip("/")
     if url and (not url.startswith("https://") or urllib.parse.urlsplit(url).path != "/fdroid/repo"):
         raise RuntimeError("FDROID_REPO_URL must be https://HOST/fdroid/repo")
     stamp = {"schema":1,"config":sha(APP_FILE.read_bytes()+Path(__file__).read_bytes()),"repoUrl":url,
              "assets":[{"repo":a["repo"],"tag":r["tag_name"],"id":s["id"],"updated":s["updated_at"],"size":s["size"],"digest":s.get("digest")} for a,r,s,_ in selected]}
+    stamp["graphics"] = graphics
     previous = None
     if url:
         try:
@@ -156,7 +211,7 @@ def main():
         summary("No release or configuration changes. Skipping publication.")
         emit("ready", "false")
         return
-    records = inspect(selected, repo)
+    records = inspect(selected, repo, graphics)
     # Verify continuity against the last published catalogue. A changed package ID is a new Android app.
     if previous:
         by_repo = {record["repository"]:record for record in previous.get("apks",[])}
@@ -205,6 +260,13 @@ def main():
     expected = {r["name"]:(r["package"],r["sha256"]) for r in records}
     if indexed != expected:
         raise RuntimeError("Index and verified APK set differ")
+    for record in records:
+        metadata = index['packages'][record['package']]['metadata']
+        if not metadata.get('icon'):
+            raise RuntimeError('Missing signed store icon: ' + record['package'])
+        expected_screenshots = sum(i['destination'].startswith('phoneScreenshots/') for i in graphics[record['repository']])
+        if expected_screenshots and not metadata.get('screenshots'):
+            raise RuntimeError('Missing signed screenshots: ' + record['package'])
     target = PUBLIC / "fdroid" / "repo"
     shutil.copytree(repo, target, ignore=shutil.ignore_patterns("*.apk","*.apk.asc","status","*.log"))
     redirects = []
