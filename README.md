@@ -18,9 +18,7 @@ Only the latest release of each app is indexed initially. Package IDs and signin
 ## One-time setup
 
 1. Create a **dedicated** Netlify site (do not reuse your main website: the workflow replaces its published files). Set its domain, e.g. `fdroid.bywilfried.fr`, or use its default `*.netlify.app` domain. Make sure HTTPS works.
-2. In [GitHub Actions variables](https://github.com/bywilfried/fdroid-repo/settings/variables/actions) add:
-   - `FDROID_REPO_URL`: full HTTPS URL ending in `/fdroid/repo`, e.g. `https://fdroid.bywilfried.fr/fdroid/repo`.
-   - `NETLIFY_SITE_ID`: the dedicated Netlify site's project ID.
+2. The workflow is preconfigured for `https://bywilfried-fdroid.netlify.app/fdroid/repo` (Netlify project ID `95b12ad8-b60d-40cc-b691-b07962881e0d`). No variables are required for these values. To change them before publication, optionally override `FDROID_REPO_URL` and `NETLIFY_SITE_ID` in [GitHub Actions variables](https://github.com/bywilfried/fdroid-repo/settings/variables/actions).
 3. Generate a **new, separate repository signing key** on a trusted device with Java installed. Do not reuse any app signing key. Use a strong password and enter the same password for the key and keystore:
 
    ```bash
