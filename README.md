@@ -18,7 +18,7 @@ Only the latest release of each app is indexed initially. Package IDs and signin
 ## One-time setup
 
 1. Create a **dedicated** Netlify site (do not reuse your main website: the workflow replaces its published files). Set its domain, e.g. `fdroid.bywilfried.fr`, or use its default `*.netlify.app` domain. Make sure HTTPS works.
-2. The workflow is preconfigured for `https://bywilfried-fdroid.netlify.app/fdroid/repo` (Netlify project ID `95b12ad8-b60d-40cc-b691-b07962881e0d`). No variables are required for these values. To change them before publication, optionally override `FDROID_REPO_URL` and `NETLIFY_SITE_ID` in [GitHub Actions variables](https://github.com/bywilfried/fdroid-repo/settings/variables/actions).
+2. Link the dedicated Netlify project to `bywilfried/fdroid-repo` with production branch `netlify`, no build command, and publish directory `.` (repository root). The branch contains only the generated public site, plus a minimal `netlify.toml`. The canonical URL defaults to `https://bywilfried-fdroid.netlify.app/fdroid/repo`; before distributing it you may override `FDROID_REPO_URL` in [GitHub Actions variables](https://github.com/bywilfried/fdroid-repo/settings/variables/actions). No Netlify personal access token is required.
 3. Generate a **new, separate repository signing key** on a trusted device with Java installed. Do not reuse any app signing key. Use a strong password and enter the same password for the key and keystore:
 
    ```bash
@@ -37,9 +37,9 @@ Only the latest release of each app is indexed initially. Package IDs and signin
 4. In [GitHub Actions secrets](https://github.com/bywilfried/fdroid-repo/settings/secrets/actions) create:
    - `FDROID_KEYSTORE_BASE64`: the single-line Base64 value from step 3.
    - `FDROID_KEYSTORE_PASSWORD`: the chosen password.
-   - `NETLIFY_AUTH_TOKEN`: a Netlify access token authorized for the dedicated site. Treat it as sensitive.
-5. In [Actions](https://github.com/bywilfried/fdroid-repo/actions), run **Synchronize official releases** with `publish` unchecked. Without signing secrets it performs APK verification only; with all required settings it builds, deploys to a draft URL and verifies every APK redirect against the signed catalogue. Check the logs and signing fingerprints.
-6. Run again with `publish` checked to publish to production; then set the GitHub Actions variable `FDROID_AUTO_PUBLISH` to `true` to enable scheduled hourly publication. Change detection skips deployment when the published manifest is unchanged, avoiding unnecessary Netlify deploys.
+   - Optional only if the Git integration does not trigger deploys: `NETLIFY_BUILD_HOOK`, the unique build hook URL of the dedicated project targeting branch `netlify`. Treat the URL as sensitive; do not use a personal access token.
+5. In [Actions](https://github.com/bywilfried/fdroid-repo/actions), run **Synchronize official releases** with `publish` unchecked. Without signing secrets it performs APK verification only; with both signing secrets it builds a downloadable signed catalogue artifact without publishing anything. Check the logs and signing fingerprints.
+6. Run again with `publish` checked to push the signed site to the `netlify` branch and verify the site after Netlify deploys; then set the GitHub Actions variable `FDROID_AUTO_PUBLISH` to `true` to enable scheduled hourly publication. Change detection skips deployment when the published manifest is unchanged, avoiding unnecessary Netlify deploys.
 
 The published page contains the repository URL including its signing fingerprint. Users should add this URL to F-Droid. Verify the repository fingerprint before sharing it, e.g. with `keytool -list -v -keystore repo.jks -alias fdroidrepo`. Test adding the repository and installing/updating an app in F-Droid and Droid-ify on a device: HTTP redirects are not yet verified with every Android client. If a client cannot follow redirects, a conventional APK mirror may be needed.
 
