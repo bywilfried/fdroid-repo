@@ -1,0 +1,100 @@
+{
+  "source": {
+    "schema": 1,
+    "config": "6c724d81f77637cdc0f43c0c8355aef640e12c10b1bcc3d6d54da12c019a4cfe",
+    "repoUrl": "https://bywilfried-fdroid.netlify.app/fdroid/repo",
+    "assets": [
+      {
+        "repo": "bywilfried/Prime-launcher",
+        "tag": "v1.0.0",
+        "id": 914218979,
+        "updated": "2026-12-21T05:43:56Z",
+        "size": 18219702,
+        "digest": "sha256:d066b9da3ddfbddaf27cf381f3b274697b4aa80aa3175afa6f1e4f7244345d57"
+      },
+      {
+        "repo": "bywilfried/Horloge-Android",
+        "tag": "V1.1.1",
+        "id": 897026859,
+        "updated": "2026-12-17T17:43:29Z",
+        "size": 7571766,
+        "digest": "sha256:65172543b9dbd97a3c20f073bcf72c033c5e2afd87808bb6318972f752afbba4"
+      },
+      {
+        "repo": "bywilfried/NotiFlow",
+        "tag": "v5.0.0",
+        "id": 910464496,
+        "updated": "2026-12-20T12:00:30Z",
+        "size": 5985556,
+        "digest": "sha256:b24a5dec19d63cf01dcbbbd84e66f685f702b62092b5c0d6bf63e37076ebed93"
+      },
+      {
+        "repo": "bywilfried/Spliit-Cloud-Companion",
+        "tag": "1.0.0",
+        "id": 559865206,
+        "updated": "2026-09-12T19:59:11Z",
+        "size": 1160491,
+        "digest": "sha256:89b8336cec45e83dca2be96f46ccc2bfa49728dc209635947b2a1caa86d89410"
+      }
+    ]
+  },
+  "apks": [
+    {
+      "package": "com.bywilfried.prime",
+      "versionCode": 12000000,
+      "versionName": "1.0.0",
+      "name": "com.bywilfried.prime_12000000_d066b9da3ddf.apk",
+      "sha256": "d066b9da3ddfbddaf27cf381f3b274697b4aa80aa3175afa6f1e4f7244345d57",
+      "size": 18219702,
+      "url": "https://github.com/bywilfried/Prime-launcher/releases/download/v1.0.0/Prime-Launcher-v1.0.0-Release.apk",
+      "signers": [
+        "14b0d14ca4d885db55356de0bdd9e1729158cb4c48b8f37cba2bfad5d0e6a80b"
+      ],
+      "repository": "bywilfried/Prime-launcher",
+      "tag": "v1.0.0"
+    },
+    {
+      "package": "com.bywilfried.clock",
+      "versionCode": 2044,
+      "versionName": "1.1.1",
+      "name": "com.bywilfried.clock_2044_65172543b9db.apk",
+      "sha256": "65172543b9dbd97a3c20f073bcf72c033c5e2afd87808bb6318972f752afbba4",
+      "size": 7571766,
+      "url": "https://github.com/bywilfried/Horloge-Android/releases/download/V1.1.1/Clock_1.1.1-release.apk",
+      "signers": [
+        "cbd015a53352e1c7c3d7d0d113c488ede87a93850be2ee60c942271ed332a6ef"
+      ],
+      "repository": "bywilfried/Horloge-Android",
+      "tag": "V1.1.1"
+    },
+    {
+      "package": "com.bywilfried.notiflow",
+      "versionCode": 41,
+      "versionName": "5.0.0",
+      "name": "com.bywilfried.notiflow_41_b24a5dec19d6.apk",
+      "sha256": "b24a5dec19d63cf01dcbbbd84e66f685f702b62092b5c0d6bf63e37076ebed93",
+      "size": 5985556,
+      "url": "https://github.com/bywilfried/NotiFlow/releases/download/v5.0.0/NotiFlow-app-release.v5.0.0.apk",
+      "signers": [
+        "3059e01884d0e72ecbe38e68352899d3176f8e866ef3e3af5c026f8355992d84"
+      ],
+      "repository": "bywilfried/NotiFlow",
+      "tag": "v5.0.0"
+    },
+    {
+      "package": "cloud.spliit.companion.twa",
+      "versionCode": 1,
+      "versionName": "1.0.0",
+      "name": "cloud.spliit.companion.twa_1_89b8336cec45.apk",
+      "sha256": "89b8336cec45e83dca2be96f46ccc2bfa49728dc209635947b2a1caa86d89410",
+      "size": 1160491,
+      "url": "https://github.com/bywilfried/Spliit-Cloud-Companion/releases/download/1.0.0/app-release.apk",
+      "signers": [
+        "4b64ebc7ebe7f70c263c681d4386c9cd7b399b1d245d16bccc473542f5bfd52f"
+      ],
+      "repository": "bywilfried/Spliit-Cloud-Companion",
+      "tag": "1.0.0"
+    }
+  ],
+  "repoFingerprint": "45856715E3E255BF1C2347FD9AE9C6E660208785635F514634787F944B843C1F"
+}
