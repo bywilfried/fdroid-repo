@@ -1,7 +1,7 @@
 {
   "source": {
     "schema": 1,
-    "config": "407309e502a8f036d0a5999ac7775ec1558b71071ac14a290325c29f11b44eba",
+    "config": "2e8673363a2f2aa38d61f073d17a210014de54ce96de69697bf2014a3c0d08e8",
     "repoUrl": "https://bywilfried-fdroid.netlify.app/fdroid/repo",
     "assets": [
       {
@@ -35,6 +35,62 @@
         "updated": "2026-09-12T19:59:11Z",
         "size": 1160491,
         "digest": "sha256:89b8336cec45e83dca2be96f46ccc2bfa49728dc209635947b2a1caa86d89410"
+      },
+      {
+        "repo": "bywilfried/Prime-launcher",
+        "tag": "v0.9.63",
+        "id": 874162995,
+        "updated": "2026-12-13T10:38:32Z",
+        "size": 18177158,
+        "digest": "sha256:b12a40547861988a7d46d2c7ed6042b59d9fe73662f5025e608ef846b54db115"
+      },
+      {
+        "repo": "bywilfried/Prime-launcher",
+        "tag": "v0.9.30",
+        "id": 710385853,
+        "updated": "2026-11-04T17:54:35Z",
+        "size": 17782726,
+        "digest": "sha256:fc3f5f6a5a5c435b5f5e1e14156949b885c890189cec67f7cbfab47d1a708dd7"
+      },
+      {
+        "repo": "bywilfried/Prime-launcher",
+        "tag": "v0.9.1",
+        "id": 665934034,
+        "updated": "2026-10-22T13:16:33Z",
+        "size": 17738702,
+        "digest": "sha256:c46795cb2344f2190d2f7b4ecb11e2133e94ccf9c07c6deea05baa74fc2f8b9b"
+      },
+      {
+        "repo": "bywilfried/Prime-launcher",
+        "tag": "v0.8.25",
+        "id": 638564280,
+        "updated": "2026-10-22T13:17:01Z",
+        "size": 17672947,
+        "digest": "sha256:784664d4fea6279b59a017499d2d57eadb575e019102cbea1a06a0ab4ccd2119"
+      },
+      {
+        "repo": "bywilfried/Horloge-Android",
+        "tag": "V1.1.0",
+        "id": 896995142,
+        "updated": "2026-12-17T17:35:47Z",
+        "size": 7571760,
+        "digest": "sha256:b8cde3ac4ecac38517d264724d063a18aa71dda37f9ac43210832f4869a16b47"
+      },
+      {
+        "repo": "bywilfried/Horloge-Android",
+        "tag": "V1.0.0",
+        "id": 894934838,
+        "updated": "2026-12-17T09:00:50Z",
+        "size": 7443073,
+        "digest": "sha256:fbdfa72823e45d853936658d9b307458c5ea0b6c0851d61f1ba90520981a4b95"
+      },
+      {
+        "repo": "bywilfried/NotiFlow",
+        "tag": "Release",
+        "id": 665066261,
+        "updated": "2026-10-22T07:38:53Z",
+        "size": 5770710,
+        "digest": "sha256:4e3928094bf1c6eeb5ce96be228b173c086433cd534aa2b6d8fa17054dbccf3d"
       }
     ],
     "graphics": {
@@ -260,6 +316,104 @@
       ],
       "repository": "bywilfried/Spliit-Cloud-Companion",
       "tag": "1.0.0"
+    },
+    {
+      "package": "com.bywilfried.prime",
+      "versionCode": 9000126,
+      "versionName": "0.9.63",
+      "name": "com.bywilfried.prime_9000126_b12a40547861.apk",
+      "sha256": "b12a40547861988a7d46d2c7ed6042b59d9fe73662f5025e608ef846b54db115",
+      "size": 18177158,
+      "url": "https://github.com/bywilfried/Prime-launcher/releases/download/v0.9.63/Prime-Launcher-Release-v0.9.63.apk",
+      "signers": [
+        "14b0d14ca4d885db55356de0bdd9e1729158cb4c48b8f37cba2bfad5d0e6a80b"
+      ],
+      "repository": "bywilfried/Prime-launcher",
+      "tag": "v0.9.63"
+    },
+    {
+      "package": "com.bywilfried.prime",
+      "versionCode": 9000060,
+      "versionName": "0.9.30",
+      "name": "com.bywilfried.prime_9000060_fc3f5f6a5a5c.apk",
+      "sha256": "fc3f5f6a5a5c435b5f5e1e14156949b885c890189cec67f7cbfab47d1a708dd7",
+      "size": 17782726,
+      "url": "https://github.com/bywilfried/Prime-launcher/releases/download/v0.9.30/Prime-Launcher-Release-v0.9.30.apk",
+      "signers": [
+        "14b0d14ca4d885db55356de0bdd9e1729158cb4c48b8f37cba2bfad5d0e6a80b"
+      ],
+      "repository": "bywilfried/Prime-launcher",
+      "tag": "v0.9.30"
+    },
+    {
+      "package": "com.bywilfried.prime",
+      "versionCode": 9000002,
+      "versionName": "0.9.1",
+      "name": "com.bywilfried.prime_9000002_c46795cb2344.apk",
+      "sha256": "c46795cb2344f2190d2f7b4ecb11e2133e94ccf9c07c6deea05baa74fc2f8b9b",
+      "size": 17738702,
+      "url": "https://github.com/bywilfried/Prime-launcher/releases/download/v0.9.1/Prime-Launcher-Release.v0.9.1.apk",
+      "signers": [
+        "14b0d14ca4d885db55356de0bdd9e1729158cb4c48b8f37cba2bfad5d0e6a80b"
+      ],
+      "repository": "bywilfried/Prime-launcher",
+      "tag": "v0.9.1"
+    },
+    {
+      "package": "com.bywilfried.prime",
+      "versionCode": 8000050,
+      "versionName": "0.8.25",
+      "name": "com.bywilfried.prime_8000050_784664d4fea6.apk",
+      "sha256": "784664d4fea6279b59a017499d2d57eadb575e019102cbea1a06a0ab4ccd2119",
+      "size": 17672947,
+      "url": "https://github.com/bywilfried/Prime-launcher/releases/download/v0.8.25/Prime-Launcher-Release.v0.8.25.apk",
+      "signers": [
+        "14b0d14ca4d885db55356de0bdd9e1729158cb4c48b8f37cba2bfad5d0e6a80b"
+      ],
+      "repository": "bywilfried/Prime-launcher",
+      "tag": "v0.8.25"
+    },
+    {
+      "package": "com.bywilfried.clock",
+      "versionCode": 2043,
+      "versionName": "1.1.0",
+      "name": "com.bywilfried.clock_2043_b8cde3ac4eca.apk",
+      "sha256": "b8cde3ac4ecac38517d264724d063a18aa71dda37f9ac43210832f4869a16b47",
+      "size": 7571760,
+      "url": "https://github.com/bywilfried/Horloge-Android/releases/download/V1.1.0/Clock_1.1.0-release.apk",
+      "signers": [
+        "cbd015a53352e1c7c3d7d0d113c488ede87a93850be2ee60c942271ed332a6ef"
+      ],
+      "repository": "bywilfried/Horloge-Android",
+      "tag": "V1.1.0"
+    },
+    {
+      "package": "com.bywilfried.clock",
+      "versionCode": 2042,
+      "versionName": "1.0.0",
+      "name": "com.bywilfried.clock_2042_fbdfa72823e4.apk",
+      "sha256": "fbdfa72823e45d853936658d9b307458c5ea0b6c0851d61f1ba90520981a4b95",
+      "size": 7443073,
+      "url": "https://github.com/bywilfried/Horloge-Android/releases/download/V1.0.0/Clock_1.0.0-release.apk",
+      "signers": [
+        "cbd015a53352e1c7c3d7d0d113c488ede87a93850be2ee60c942271ed332a6ef"
+      ],
+      "repository": "bywilfried/Horloge-Android",
+      "tag": "V1.0.0"
+    },
+    {
+      "package": "com.bywilfried.notiflow",
+      "versionCode": 35,
+      "versionName": "4.14.0",
+      "name": "com.bywilfried.notiflow_35_4e3928094bf1.apk",
+      "sha256": "4e3928094bf1c6eeb5ce96be228b173c086433cd534aa2b6d8fa17054dbccf3d",
+      "size": 5770710,
+      "url": "https://github.com/bywilfried/NotiFlow/releases/download/Release/NotiFlow-app-release.apk",
+      "signers": [
+        "3059e01884d0e72ecbe38e68352899d3176f8e866ef3e3af5c026f8355992d84"
+      ],
+      "repository": "bywilfried/NotiFlow",
+      "tag": "Release"
     }
   ],
   "repoFingerprint": "45856715E3E255BF1C2347FD9AE9C6E660208785635F514634787F944B843C1F"
