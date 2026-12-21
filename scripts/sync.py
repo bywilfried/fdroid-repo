@@ -95,8 +95,8 @@ def historical_candidates(selected):
             page += 1
     return result
 
-def github_contents(app, path, optional=False):
-    endpoint = "https://api.github.com/repos/" + app["repo"] + "/contents/" + urllib.parse.quote(path, safe="/") + "?ref=main"
+def github_contents(app, path, optional=False, ref="main"):
+    endpoint = "https://api.github.com/repos/" + app["repo"] + "/contents/" + urllib.parse.quote(path, safe="/") + "?ref=" + urllib.parse.quote(ref, safe="")
     try:
         return json.loads(get(endpoint, api=True))
     except urllib.error.HTTPError as error:
@@ -104,37 +104,33 @@ def github_contents(app, path, optional=False):
             return []
         raise
 
-def discover_graphics(app):
-    """Use only the app owner's public store graphics, not test screenshots."""
+def discover_graphics(app, release_ref):
+    """Use the tagged Android launcher icon and public store screenshots."""
     settings = app["graphics"]
     folder = settings["directory"]
     entries = github_contents(app, folder, settings.get("optionalDirectory", False))
     graphics = []
-    def add(entry, destination):
+    def add(entry, destination, ref="main"):
         if entry["type"] != "file" or not re.fullmatch(r"[a-f0-9]{40}", entry["sha"]):
             raise RuntimeError("Unexpected graphics source: " + str(entry["path"]))
         if entry["size"] <= 0 or entry["size"] > 20 * 1024 * 1024:
             raise RuntimeError("Unexpected graphics size: " + entry["path"])
-        graphics.append({"path":entry["path"], "destination":destination, "sha":entry["sha"], "size":entry["size"]})
+        graphics.append({"path":entry["path"], "destination":destination, "sha":entry["sha"], "size":entry["size"], "ref":ref})
     for item in entries:
         name = item["name"]
-        if item["type"] == "file" and name in ("icon.png", "featureGraphic.png", "promoGraphic.png"):
+        if item["type"] == "file" and name in ("featureGraphic.png", "promoGraphic.png"):
             add(item, name)
         elif item["type"] == "dir" and name == "phoneScreenshots":
             for image in sorted(github_contents(app, item["path"]), key=lambda item:item["name"]):
                 if image["type"] == "file" and re.fullmatch(r"[A-Za-z0-9_.-]+\.(png|jpe?g)", image["name"], re.I):
                     add(image, "phoneScreenshots/" + image["name"])
-    if not any(img["destination"] == "icon.png" for img in graphics):
-        if settings.get("fallbackIcon"):
-            add(github_contents(app, settings["fallbackIcon"]), "icon.png")
-        else:
-            raise RuntimeError("Missing official store icon: " + app["repo"])
+    add(github_contents(app, settings["releaseIcon"], ref=release_ref), "icon.png", ref=release_ref)
     return sorted(graphics,key=lambda item:item["destination"])
 
 def stage_graphics(app, package, images, repo):
     """Stage images in fdroidserver's native localized repository structure."""
     for image in images:
-        url = "https://raw.githubusercontent.com/" + app["repo"] + "/main/" + urllib.parse.quote(image["path"], safe="/")
+        url = "https://raw.githubusercontent.com/" + app["repo"] + "/" + urllib.parse.quote(image["ref"], safe="") + "/" + urllib.parse.quote(image["path"], safe="/")
         data = get(url)
         git_sha = hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
         if len(data) != image["size"] or git_sha != image["sha"]:
@@ -144,6 +140,8 @@ def stage_graphics(app, package, images, repo):
         target = repo / package / "en-US" / image["destination"]
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(data)
+    icon = next(i for i in images if i["destination"] == "icon.png")
+    summary(f"  Official launcher icon: {icon['ref']}:{icon['path']} ({icon['sha']})")
     summary(f"  Store graphics: 1 icon, {sum(i['destination'].startswith('phoneScreenshots/') for i in images)} phone screenshots")
 
 def tool(name):
@@ -248,8 +246,8 @@ def main():
     (WORK / "metadata").mkdir()
     apps = json.loads(APP_FILE.read_text())
     selected = [candidates(app) for app in apps]
+    graphics = {app["repo"]:discover_graphics(app, release["tag_name"]) for app, release, _, _ in selected}
     selected.extend(historical_candidates(selected))
-    graphics = {app['repo']:discover_graphics(app) for app in apps}
     url = os.getenv("FDROID_REPO_URL", "").rstrip("/")
     if url and (not url.startswith("https://") or urllib.parse.urlsplit(url).path != "/fdroid/repo"):
         raise RuntimeError("FDROID_REPO_URL must be https://HOST/fdroid/repo")

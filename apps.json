@@ -15,7 +15,8 @@
       }
     ],
     "graphics": {
-      "directory": "fastlane/metadata/android/en-US/images"
+      "directory": "fastlane/metadata/android/en-US/images",
+      "releaseIcon": "res/mipmap-xxxhdpi/ic_launcher_home.png"
     },
     "historyPatterns": [
       "Prime-Launcher-Release[-.]v[0-9.]+\\.apk"
@@ -33,7 +34,8 @@
       }
     ],
     "graphics": {
-      "directory": "fastlane/metadata/android/en-US/images"
+      "directory": "fastlane/metadata/android/en-US/images",
+      "releaseIcon": "app/src/main/res/mipmap-xxxhdpi/ic_launcher.png"
     }
   },
   {
@@ -48,7 +50,8 @@
       }
     ],
     "graphics": {
-      "directory": "metadata/en-US/images"
+      "directory": "metadata/en-US/images",
+      "releaseIcon": "app/src/main/res/drawable-nodpi/notiflow_icon_main.png"
     },
     "historyPatterns": [
       "NotiFlow-app-release\\.apk"
@@ -68,7 +71,7 @@
     "graphics": {
       "directory": "fastlane/metadata/android/en-US/images",
       "optionalDirectory": true,
-      "fallbackIcon": "store_icon.png"
+      "releaseIcon": "app/src/main/res/mipmap-xxxhdpi/ic_launcher.png"
     }
   }
 ]
