@@ -1,7 +1,7 @@
 {
   "source": {
     "schema": 1,
-    "config": "2e8673363a2f2aa38d61f073d17a210014de54ce96de69697bf2014a3c0d08e8",
+    "config": "0f22429de4ff11cf878fa2004bac5e6209406444a58c77b2903ac6cd6fb27882",
     "repoUrl": "https://bywilfried-fdroid.netlify.app/fdroid/repo",
     "assets": [
       {
@@ -96,132 +96,153 @@
     "graphics": {
       "bywilfried/Prime-launcher": [
         {
-          "path": "fastlane/metadata/android/en-US/images/icon.png",
+          "path": "res/mipmap-xxxhdpi/ic_launcher_home.png",
           "destination": "icon.png",
-          "sha": "31ebee1c55d4117ff01d6cb3fc5ad7c2c704792a",
-          "size": 2925
+          "sha": "e3aac2e41c0c02b8ae9e80ded4cbc89eb3ce9dee",
+          "size": 14568,
+          "ref": "v1.0.0"
         },
         {
           "path": "fastlane/metadata/android/en-US/images/phoneScreenshots/01.png",
           "destination": "phoneScreenshots/01.png",
           "sha": "8281b2670f883a0872a13193bf4ded8634a05538",
-          "size": 203846
+          "size": 203846,
+          "ref": "main"
         },
         {
           "path": "fastlane/metadata/android/en-US/images/phoneScreenshots/02.png",
           "destination": "phoneScreenshots/02.png",
           "sha": "6a14b03f99c194c68adfa1dc49efd5db300abd57",
-          "size": 257927
+          "size": 257927,
+          "ref": "main"
         },
         {
           "path": "fastlane/metadata/android/en-US/images/phoneScreenshots/03.png",
           "destination": "phoneScreenshots/03.png",
           "sha": "ff42220688f400751e6b1218b58bc4a51bdbc57c",
-          "size": 264645
+          "size": 264645,
+          "ref": "main"
         },
         {
           "path": "fastlane/metadata/android/en-US/images/phoneScreenshots/04.png",
           "destination": "phoneScreenshots/04.png",
           "sha": "e70d4cc0434d8d3918034167c85d05442c33f8dc",
-          "size": 225463
+          "size": 225463,
+          "ref": "main"
         },
         {
           "path": "fastlane/metadata/android/en-US/images/phoneScreenshots/05.png",
           "destination": "phoneScreenshots/05.png",
           "sha": "182ce6c124139c0030a9f52b9fc142131efa1816",
-          "size": 161857
+          "size": 161857,
+          "ref": "main"
         }
       ],
       "bywilfried/Horloge-Android": [
         {
-          "path": "fastlane/metadata/android/en-US/images/icon.png",
+          "path": "app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
           "destination": "icon.png",
-          "sha": "2ed5394ee6c9c0a694940cc80067660c820f4cfb",
-          "size": 148083
+          "sha": "0a23d5d5d96dacbf3af4ddfcee08c868ee466e82",
+          "size": 148083,
+          "ref": "V1.1.1"
         },
         {
           "path": "fastlane/metadata/android/en-US/images/phoneScreenshots/01.jpg",
           "destination": "phoneScreenshots/01.jpg",
           "sha": "e7c086ce351fb7e7cae1bc22e84ef0def674797f",
-          "size": 614209
+          "size": 614209,
+          "ref": "main"
         },
         {
           "path": "fastlane/metadata/android/en-US/images/phoneScreenshots/02.jpg",
           "destination": "phoneScreenshots/02.jpg",
           "sha": "c339cb10852e4a7a6066f620987f15afa758118a",
-          "size": 290170
+          "size": 290170,
+          "ref": "main"
         },
         {
           "path": "fastlane/metadata/android/en-US/images/phoneScreenshots/03.jpg",
           "destination": "phoneScreenshots/03.jpg",
           "sha": "4894f82a7fe0bd2d1ff2f55eeef3b79158f96fcb",
-          "size": 429843
+          "size": 429843,
+          "ref": "main"
         },
         {
           "path": "fastlane/metadata/android/en-US/images/phoneScreenshots/04.jpg",
           "destination": "phoneScreenshots/04.jpg",
           "sha": "c809c3a7e4aa1700934646e9147c83d6de0f9077",
-          "size": 314587
+          "size": 314587,
+          "ref": "main"
         },
         {
           "path": "fastlane/metadata/android/en-US/images/phoneScreenshots/05.jpg",
           "destination": "phoneScreenshots/05.jpg",
           "sha": "2d9f03299c469ce704af9a15fca2558a8cd9ca6a",
-          "size": 585644
+          "size": 585644,
+          "ref": "main"
         },
         {
           "path": "fastlane/metadata/android/en-US/images/phoneScreenshots/06.jpg",
           "destination": "phoneScreenshots/06.jpg",
           "sha": "b2c70df7d96a31517f3216fb5bd045d34b41c89c",
-          "size": 390406
+          "size": 390406,
+          "ref": "main"
         },
         {
           "path": "fastlane/metadata/android/en-US/images/phoneScreenshots/07.jpg",
           "destination": "phoneScreenshots/07.jpg",
           "sha": "2fc3f53c697b4e02b862472f52ba407e7a0997b7",
-          "size": 466346
+          "size": 466346,
+          "ref": "main"
         },
         {
           "path": "fastlane/metadata/android/en-US/images/phoneScreenshots/08.jpg",
           "destination": "phoneScreenshots/08.jpg",
           "sha": "6294dd42228a4c3307d3f9647ab95f9f5da8a94f",
-          "size": 605481
+          "size": 605481,
+          "ref": "main"
         },
         {
           "path": "fastlane/metadata/android/en-US/images/phoneScreenshots/09.jpg",
           "destination": "phoneScreenshots/09.jpg",
           "sha": "7503dbc2dfc157ba66f3d52d912638fbc133efcb",
-          "size": 530959
+          "size": 530959,
+          "ref": "main"
         },
         {
           "path": "fastlane/metadata/android/en-US/images/phoneScreenshots/10.jpg",
           "destination": "phoneScreenshots/10.jpg",
           "sha": "3add0d1ff9a7b54f6b4d662de1aa56153a137513",
-          "size": 477365
+          "size": 477365,
+          "ref": "main"
         },
         {
           "path": "fastlane/metadata/android/en-US/images/phoneScreenshots/11.jpg",
           "destination": "phoneScreenshots/11.jpg",
           "sha": "d4455fb2351a6021ae5f346ab189d03f0e2d196f",
-          "size": 1363867
+          "size": 1363867,
+          "ref": "main"
         },
         {
           "path": "fastlane/metadata/android/en-US/images/phoneScreenshots/12.jpg",
           "destination": "phoneScreenshots/12.jpg",
           "sha": "33bbb665d295ab7537ed9a99f1d3992fe62e00ef",
-          "size": 1357380
+          "size": 1357380,
+          "ref": "main"
         },
         {
           "path": "fastlane/metadata/android/en-US/images/phoneScreenshots/13.jpg",
           "destination": "phoneScreenshots/13.jpg",
           "sha": "889b3f6d2251df274e2cda8238f48eaf5fdcaeef",
-          "size": 235845
+          "size": 235845,
+          "ref": "main"
         },
         {
           "path": "fastlane/metadata/android/en-US/images/phoneScreenshots/14.jpg",
           "destination": "phoneScreenshots/14.jpg",
           "sha": "e7273eedddbf3ffbba055401f5a3b242ac291107",
-          "size": 1004632
+          "size": 1004632,
+          "ref": "main"
         }
       ],
       "bywilfried/NotiFlow": [
@@ -229,33 +250,38 @@
           "path": "metadata/en-US/images/featureGraphic.png",
           "destination": "featureGraphic.png",
           "sha": "06015d4f27a6f9ffa9b83c522ac38f5688b0c957",
-          "size": 24083
+          "size": 24083,
+          "ref": "main"
         },
         {
-          "path": "metadata/en-US/images/icon.png",
+          "path": "app/src/main/res/drawable-nodpi/notiflow_icon_main.png",
           "destination": "icon.png",
-          "sha": "c77b2e5c24f66f97ae7c49b22bc45773039bf248",
-          "size": 71740
+          "sha": "4e5454765b58bf1d56ae64ed1098319028f0fc63",
+          "size": 85102,
+          "ref": "v5.0.0"
         },
         {
           "path": "metadata/en-US/images/phoneScreenshots/1.png",
           "destination": "phoneScreenshots/1.png",
           "sha": "e076f157425b4b9bbccafb47501006c89b913968",
-          "size": 252506
+          "size": 252506,
+          "ref": "main"
         },
         {
           "path": "metadata/en-US/images/phoneScreenshots/2.png",
           "destination": "phoneScreenshots/2.png",
           "sha": "fbfcdf478f3948c7d2e4d49f4c068124fe88d232",
-          "size": 192676
+          "size": 192676,
+          "ref": "main"
         }
       ],
       "bywilfried/Spliit-Cloud-Companion": [
         {
-          "path": "store_icon.png",
+          "path": "app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
           "destination": "icon.png",
-          "sha": "4ad069dee3d7522a7513b8991f037968844c08e7",
-          "size": 33926
+          "sha": "89b8c0c1b34bc9f4aef226189b0a9058ae6efabb",
+          "size": 13398,
+          "ref": "1.0.0"
         }
       ]
     }
