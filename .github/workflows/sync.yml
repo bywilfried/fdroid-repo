@@ -11,7 +11,7 @@ on:
         type: boolean
         default: false
   schedule:
-    - cron: '55 0-23 * * *'
+    - cron: '20 0-23 * * *'
   push:
     branches: [main]
     paths:
