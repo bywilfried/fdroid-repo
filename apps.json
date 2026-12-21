@@ -24,7 +24,7 @@
   },
   {
     "repo": "bywilfried/Horloge-Android",
-    "name": "Horloge Android",
+    "name": "Clock for Android",
     "summary": "Clock, alarms, timers and stopwatch",
     "description": "An Android clock with alarms, timers, stopwatch and optional Spotify and web radio integrations.",
     "assets": [
@@ -35,8 +35,15 @@
     ],
     "graphics": {
       "directory": "fdroid/metadata/android/en-US/images",
-      "releaseIcon": "app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+      "releaseIcon": "app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png",
       "optionalDirectory": true
+    },
+    "localized": {
+      "fr": {
+        "name": "Horloge Android",
+        "summary": "Horloge, réveils, minuteurs et chronomètre",
+        "description": "Une horloge Android avec réveils, minuteurs, chronomètre et intégrations facultatives de Spotify et des webradios."
+      }
     }
   },
   {

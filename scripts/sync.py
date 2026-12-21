@@ -219,6 +219,12 @@ def inspect(candidates_list, repo, graphics):
                     "WebSite": "https://github.com/" + app["repo"],
                     "AutoName": app["name"], "CurrentVersion": pkg[3], "CurrentVersionCode": int(pkg[2])}
             (WORK / "metadata" / (pkg[1] + ".yml")).write_text(json.dumps(meta, ensure_ascii=False))
+            for locale, fields in app.get("localized", {}).items():
+                directory = WORK / "metadata" / pkg[1] / locale
+                directory.mkdir(parents=True, exist_ok=True)
+                for field in ("name", "summary", "description"):
+                    if field in fields:
+                        (directory / (field + ".txt")).write_text(fields[field] + "\n", encoding="utf-8")
             latest[app["repo"]] = record
         release_notes = (release.get("body") or "").strip()
         if release_notes:
@@ -324,6 +330,11 @@ def main():
         metadata = index['packages'][record['package']]['metadata']
         if metadata.get('authorName') != 'by Wilfried':
             raise RuntimeError('Missing signed author name: ' + record['package'])
+        app_config = next(a for a in apps if a["repo"] == record["repository"])
+        for locale, fields in app_config.get("localized", {}).items():
+            for field, value in fields.items():
+                if metadata.get(field, {}).get(locale) != value:
+                    raise RuntimeError(f"Missing signed localized {field} for {record['package']} ({locale})")
         if not metadata.get('icon'):
             raise RuntimeError('Missing signed store icon: ' + record['package'])
         expected_screenshots = sum(i['destination'].startswith('phoneScreenshots/') for i in graphics[record['repository']])
