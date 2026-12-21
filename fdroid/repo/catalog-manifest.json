@@ -1,7 +1,7 @@
 {
   "source": {
     "schema": 1,
-    "config": "0f22429de4ff11cf878fa2004bac5e6209406444a58c77b2903ac6cd6fb27882",
+    "config": "d5d486f799d293bc4b6739147dd9c6b089c145d1031cea0e46126b47cd22f315",
     "repoUrl": "https://bywilfried-fdroid.netlify.app/fdroid/repo",
     "assets": [
       {
@@ -147,101 +147,52 @@
           "ref": "V1.1.1"
         },
         {
-          "path": "fastlane/metadata/android/en-US/images/phoneScreenshots/01.jpg",
-          "destination": "phoneScreenshots/01.jpg",
-          "sha": "e7c086ce351fb7e7cae1bc22e84ef0def674797f",
-          "size": 614209,
+          "path": "fdroid/metadata/android/en-US/images/phoneScreenshots/01-alarmes.png",
+          "destination": "phoneScreenshots/01-alarmes.png",
+          "sha": "e93272bd40f2f1b5561bd6e41d4f38db810bd4a9",
+          "size": 159594,
           "ref": "main"
         },
         {
-          "path": "fastlane/metadata/android/en-US/images/phoneScreenshots/02.jpg",
-          "destination": "phoneScreenshots/02.jpg",
-          "sha": "c339cb10852e4a7a6066f620987f15afa758118a",
-          "size": 290170,
+          "path": "fdroid/metadata/android/en-US/images/phoneScreenshots/02-horloge.png",
+          "destination": "phoneScreenshots/02-horloge.png",
+          "sha": "cb110136b213df444cd60fab64871bd7b226d053",
+          "size": 117260,
           "ref": "main"
         },
         {
-          "path": "fastlane/metadata/android/en-US/images/phoneScreenshots/03.jpg",
-          "destination": "phoneScreenshots/03.jpg",
-          "sha": "4894f82a7fe0bd2d1ff2f55eeef3b79158f96fcb",
-          "size": 429843,
+          "path": "fdroid/metadata/android/en-US/images/phoneScreenshots/03-minuteurs.png",
+          "destination": "phoneScreenshots/03-minuteurs.png",
+          "sha": "8264a55aeebfc55e3a6e8b71b3f999232619ffd5",
+          "size": 114810,
           "ref": "main"
         },
         {
-          "path": "fastlane/metadata/android/en-US/images/phoneScreenshots/04.jpg",
-          "destination": "phoneScreenshots/04.jpg",
-          "sha": "c809c3a7e4aa1700934646e9147c83d6de0f9077",
-          "size": 314587,
+          "path": "fdroid/metadata/android/en-US/images/phoneScreenshots/04-chronometre.png",
+          "destination": "phoneScreenshots/04-chronometre.png",
+          "sha": "b395f4ad111143a526777bd06782096ffba6b250",
+          "size": 133618,
           "ref": "main"
         },
         {
-          "path": "fastlane/metadata/android/en-US/images/phoneScreenshots/05.jpg",
-          "destination": "phoneScreenshots/05.jpg",
-          "sha": "2d9f03299c469ce704af9a15fca2558a8cd9ca6a",
-          "size": 585644,
+          "path": "fdroid/metadata/android/en-US/images/phoneScreenshots/05-icones.png",
+          "destination": "phoneScreenshots/05-icones.png",
+          "sha": "91a11a031fdc6bc1bb0b61fc70e601058126c808",
+          "size": 249611,
           "ref": "main"
         },
         {
-          "path": "fastlane/metadata/android/en-US/images/phoneScreenshots/06.jpg",
-          "destination": "phoneScreenshots/06.jpg",
-          "sha": "b2c70df7d96a31517f3216fb5bd045d34b41c89c",
-          "size": 390406,
-          "ref": "main"
-        },
-        {
-          "path": "fastlane/metadata/android/en-US/images/phoneScreenshots/07.jpg",
-          "destination": "phoneScreenshots/07.jpg",
-          "sha": "2fc3f53c697b4e02b862472f52ba407e7a0997b7",
-          "size": 466346,
-          "ref": "main"
-        },
-        {
-          "path": "fastlane/metadata/android/en-US/images/phoneScreenshots/08.jpg",
-          "destination": "phoneScreenshots/08.jpg",
-          "sha": "6294dd42228a4c3307d3f9647ab95f9f5da8a94f",
-          "size": 605481,
-          "ref": "main"
-        },
-        {
-          "path": "fastlane/metadata/android/en-US/images/phoneScreenshots/09.jpg",
-          "destination": "phoneScreenshots/09.jpg",
-          "sha": "7503dbc2dfc157ba66f3d52d912638fbc133efcb",
-          "size": 530959,
-          "ref": "main"
-        },
-        {
-          "path": "fastlane/metadata/android/en-US/images/phoneScreenshots/10.jpg",
-          "destination": "phoneScreenshots/10.jpg",
-          "sha": "3add0d1ff9a7b54f6b4d662de1aa56153a137513",
-          "size": 477365,
-          "ref": "main"
-        },
-        {
-          "path": "fastlane/metadata/android/en-US/images/phoneScreenshots/11.jpg",
-          "destination": "phoneScreenshots/11.jpg",
+          "path": "fdroid/metadata/android/en-US/images/phoneScreenshots/06-widgets.jpg",
+          "destination": "phoneScreenshots/06-widgets.jpg",
           "sha": "d4455fb2351a6021ae5f346ab189d03f0e2d196f",
           "size": 1363867,
           "ref": "main"
         },
         {
-          "path": "fastlane/metadata/android/en-US/images/phoneScreenshots/12.jpg",
-          "destination": "phoneScreenshots/12.jpg",
+          "path": "fdroid/metadata/android/en-US/images/phoneScreenshots/07-widgets.jpg",
+          "destination": "phoneScreenshots/07-widgets.jpg",
           "sha": "33bbb665d295ab7537ed9a99f1d3992fe62e00ef",
           "size": 1357380,
-          "ref": "main"
-        },
-        {
-          "path": "fastlane/metadata/android/en-US/images/phoneScreenshots/13.jpg",
-          "destination": "phoneScreenshots/13.jpg",
-          "sha": "889b3f6d2251df274e2cda8238f48eaf5fdcaeef",
-          "size": 235845,
-          "ref": "main"
-        },
-        {
-          "path": "fastlane/metadata/android/en-US/images/phoneScreenshots/14.jpg",
-          "destination": "phoneScreenshots/14.jpg",
-          "sha": "e7273eedddbf3ffbba055401f5a3b242ac291107",
-          "size": 1004632,
           "ref": "main"
         }
       ],
