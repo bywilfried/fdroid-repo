@@ -1,6 +1,0 @@
-.work/
-public/
-*.jks
-*.keystore
-*.p12
-__pycache__/
