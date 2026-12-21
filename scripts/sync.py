@@ -343,7 +343,7 @@ def main():
             localized = {"en-US": {field:app_config[field] for field in ("name", "summary", "description")}, **localized}
         for locale, fields in localized.items():
             for field, value in fields.items():
-                if metadata.get(field, {}).get(locale) != value:
+                if metadata.get(field, {}).get(locale, "").strip() != value.strip():
                     raise RuntimeError(f"Missing signed localized {field} for {record['package']} ({locale})")
         if not metadata.get('icon'):
             raise RuntimeError('Missing signed store icon: ' + record['package'])
