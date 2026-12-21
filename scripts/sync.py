@@ -218,8 +218,15 @@ def inspect(candidates_list, repo, graphics):
                     "IssueTracker": "https://github.com/" + app["repo"] + "/issues",
                     "WebSite": "https://github.com/" + app["repo"],
                     "AutoName": app["name"], "CurrentVersion": pkg[3], "CurrentVersionCode": int(pkg[2])}
+            localized = app.get("localized", {})
+            if localized:
+                # The v2 index treats plain YAML fields as exclusive English values.
+                # Supply both English and translations via localized text files.
+                localized = {"en-US": {field:app[field] for field in ("name", "summary", "description")}, **localized}
+                for field in ("Name", "Summary", "Description"):
+                    meta.pop(field, None)
             (WORK / "metadata" / (pkg[1] + ".yml")).write_text(json.dumps(meta, ensure_ascii=False))
-            for locale, fields in app.get("localized", {}).items():
+            for locale, fields in localized.items():
                 directory = WORK / "metadata" / pkg[1] / locale
                 directory.mkdir(parents=True, exist_ok=True)
                 for field in ("name", "summary", "description"):
@@ -331,7 +338,10 @@ def main():
         if metadata.get('authorName') != 'by Wilfried':
             raise RuntimeError('Missing signed author name: ' + record['package'])
         app_config = next(a for a in apps if a["repo"] == record["repository"])
-        for locale, fields in app_config.get("localized", {}).items():
+        localized = app_config.get("localized", {})
+        if localized:
+            localized = {"en-US": {field:app_config[field] for field in ("name", "summary", "description")}, **localized}
+        for locale, fields in localized.items():
             for field, value in fields.items():
                 if metadata.get(field, {}).get(locale) != value:
                     raise RuntimeError(f"Missing signed localized {field} for {record['package']} ({locale})")
