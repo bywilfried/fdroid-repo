@@ -11,6 +11,7 @@ import shutil
 import struct
 import subprocess
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -270,7 +271,7 @@ def main():
     previous = None
     if url:
         try:
-            previous = json.loads(get(url + "/catalog-manifest.json"))
+            previous = json.loads(get(url + "/catalog-manifest.json?sync=" + str(time.time_ns())))
         except urllib.error.HTTPError as error:
             if error.code != 404:
                 raise
