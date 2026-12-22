@@ -361,7 +361,7 @@ def main():
     link = html.escape(url + "?fingerprint=" + repo_fingerprint)
     summary("Repository fingerprint: " + repo_fingerprint)
     items = "".join("<li>"+html.escape(r["repository"].split("/")[-1])+" "+html.escape(r["versionName"])+"</li>" for r in latest_per_repo(records).values())
-    page = f'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>by Wilfried Apps</title><h1>by Wilfried Apps</h1><p>Add this repository to your F-Droid client:</p><p><a href="{link}">{link}</a></p><ul>{items}</ul></html>'
+    page = f'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>by Wilfried Apps</title><h1>by Wilfried Apps</h1><p><a href="https://fdroid.link/#{link}" style="display:inline-block;padding:12px 18px;border-radius:8px;background:#215b38;color:white;text-decoration:none;font-weight:bold">Add to F-Droid / Neo Store</a></p><p>Or add the repository manually using this address:</p><p style="overflow-wrap:anywhere"><a href="{link}">{link}</a></p><ul>{items}</ul></html>'
     (PUBLIC / "index.html").write_text(page)
     (target / "index.html").write_text(page)
     if list(PUBLIC.rglob("*.apk")):
