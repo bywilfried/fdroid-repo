@@ -1,7 +1,7 @@
 {
   "source": {
     "schema": 1,
-    "config": "6ae57d5c98e75efba066797747efb4972a1bbe1fca81c3ab1af83d5c0393960e",
+    "config": "29635c4e198537d2dbdc9d0018e528c3599999104736879bbd307acb2272deae",
     "repoUrl": "https://bywilfried-fdroid.netlify.app/fdroid/repo",
     "assets": [
       {
@@ -14,11 +14,11 @@
       },
       {
         "repo": "bywilfried/Horloge-Android",
-        "tag": "v1.2.0",
-        "id": 918231845,
-        "updated": "2026-12-21T22:33:16Z",
-        "size": 7608036,
-        "digest": "sha256:5142cada7c86e6b54b330dd0afed52686dfc4b4c8749259ef2fe0d1196d62f8d"
+        "tag": "v1.2.1",
+        "id": 923636502,
+        "updated": "2026-12-22T19:57:51Z",
+        "size": 7608057,
+        "digest": "sha256:9163e9f033f0b16d739570212b52a43c1e9305ff80a068030fbac4b997afe4b0"
       },
       {
         "repo": "bywilfried/NotiFlow",
@@ -75,6 +75,14 @@
         "updated": "2026-10-22T13:17:01Z",
         "size": 17672947,
         "digest": "sha256:784664d4fea6279b59a017499d2d57eadb575e019102cbea1a06a0ab4ccd2119"
+      },
+      {
+        "repo": "bywilfried/Horloge-Android",
+        "tag": "v1.2.0",
+        "id": 918231845,
+        "updated": "2026-12-21T22:33:16Z",
+        "size": 7608036,
+        "digest": "sha256:5142cada7c86e6b54b330dd0afed52686dfc4b4c8749259ef2fe0d1196d62f8d"
       },
       {
         "repo": "bywilfried/Horloge-Android",
@@ -160,7 +168,7 @@
           "destination": "icon.png",
           "sha": "2ed5394ee6c9c0a694940cc80067660c820f4cfb",
           "size": 148083,
-          "ref": "v1.2.0"
+          "ref": "v1.2.1"
         },
         {
           "path": "fdroid/metadata/android/en-US/images/phoneScreenshots/01-alarmes.png",
@@ -270,17 +278,17 @@
     },
     {
       "package": "com.bywilfried.clock",
-      "versionCode": 2045,
-      "versionName": "1.2.0",
-      "name": "com.bywilfried.clock_2045_5142cada7c86.apk",
-      "sha256": "5142cada7c86e6b54b330dd0afed52686dfc4b4c8749259ef2fe0d1196d62f8d",
-      "size": 7608036,
-      "url": "https://github.com/bywilfried/Horloge-Android/releases/download/v1.2.0/Clock_1.2.0-release.apk",
+      "versionCode": 2046,
+      "versionName": "1.2.1",
+      "name": "com.bywilfried.clock_2046_9163e9f033f0.apk",
+      "sha256": "9163e9f033f0b16d739570212b52a43c1e9305ff80a068030fbac4b997afe4b0",
+      "size": 7608057,
+      "url": "https://github.com/bywilfried/Horloge-Android/releases/download/v1.2.1/Clock_1.2.1-release.apk",
       "signers": [
         "cbd015a53352e1c7c3d7d0d113c488ede87a93850be2ee60c942271ed332a6ef"
       ],
       "repository": "bywilfried/Horloge-Android",
-      "tag": "v1.2.0"
+      "tag": "v1.2.1"
     },
     {
       "package": "com.bywilfried.notiflow",
@@ -379,6 +387,20 @@
       ],
       "repository": "bywilfried/Prime-launcher",
       "tag": "v0.8.25"
+    },
+    {
+      "package": "com.bywilfried.clock",
+      "versionCode": 2045,
+      "versionName": "1.2.0",
+      "name": "com.bywilfried.clock_2045_5142cada7c86.apk",
+      "sha256": "5142cada7c86e6b54b330dd0afed52686dfc4b4c8749259ef2fe0d1196d62f8d",
+      "size": 7608036,
+      "url": "https://github.com/bywilfried/Horloge-Android/releases/download/v1.2.0/Clock_1.2.0-release.apk",
+      "signers": [
+        "cbd015a53352e1c7c3d7d0d113c488ede87a93850be2ee60c942271ed332a6ef"
+      ],
+      "repository": "bywilfried/Horloge-Android",
+      "tag": "v1.2.0"
     },
     {
       "package": "com.bywilfried.clock",
