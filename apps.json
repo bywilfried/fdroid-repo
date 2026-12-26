@@ -81,5 +81,28 @@
       "optionalDirectory": true,
       "releaseIcon": "app/src/main/res/mipmap-xxxhdpi/ic_launcher.png"
     }
+  },
+  {
+    "repo": "bywilfried/My-tasks",
+    "name": "Tasks",
+    "summary": "Organize tasks, reminders, lists and tags",
+    "description": "An open-source Android task manager with customizable widgets, tag grouping, subtasks and reminders.",
+    "assets": [
+      {
+        "pattern": "Tasks\\.apk",
+        "package": "com.bywilfried.tasks"
+      }
+    ],
+    "graphics": {
+      "directory": "fastlane/metadata/android/en-US/images",
+      "optionalDirectory": true
+    },
+    "localized": {
+      "fr": {
+        "name": "Tasks",
+        "summary": "Gestion des tâches, rappels, listes et étiquettes",
+        "description": "Gestionnaire de tâches Android open source avec widgets personnalisables, regroupement par étiquettes, sous-tâches et rappels."
+      }
+    }
   }
 ]
