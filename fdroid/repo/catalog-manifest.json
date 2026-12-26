@@ -1,7 +1,7 @@
 {
   "source": {
     "schema": 1,
-    "config": "29635c4e198537d2dbdc9d0018e528c3599999104736879bbd307acb2272deae",
+    "config": "d655b14a986556bb3d1a1f196fef1e4f05061f67b5c33ba704d6b0f795218012",
     "repoUrl": "https://bywilfried-fdroid.netlify.app/fdroid/repo",
     "assets": [
       {
@@ -35,6 +35,14 @@
         "updated": "2026-09-12T19:59:11Z",
         "size": 1160491,
         "digest": "sha256:89b8336cec45e83dca2be96f46ccc2bfa49728dc209635947b2a1caa86d89410"
+      },
+      {
+        "repo": "bywilfried/My-tasks",
+        "tag": "v0.9.1",
+        "id": 946583103,
+        "updated": "2026-12-26T13:23:12Z",
+        "size": 26349772,
+        "digest": "sha256:d72a292d59134d2e1f7760c991206a45ab147fc11d8fbb90313483dce21ffe5a"
       },
       {
         "repo": "bywilfried/Prime-launcher",
@@ -115,6 +123,14 @@
         "updated": "2026-10-22T07:38:53Z",
         "size": 5770710,
         "digest": "sha256:4e3928094bf1c6eeb5ce96be228b173c086433cd534aa2b6d8fa17054dbccf3d"
+      },
+      {
+        "repo": "bywilfried/My-tasks",
+        "tag": "v0.9.0",
+        "id": 945468494,
+        "updated": "2026-12-26T09:03:28Z",
+        "size": 26333065,
+        "digest": "sha256:164038d7f320cb591aa3921f37a2e65ad29c380ddf0197c0dfe1fb0b53b27e17"
       }
     ],
     "graphics": {
@@ -258,6 +274,15 @@
           "size": 13398,
           "ref": "1.0.0"
         }
+      ],
+      "bywilfried/My-tasks": [
+        {
+          "path": "fastlane/metadata/android/en-US/images/icon.png",
+          "destination": "icon.png",
+          "sha": "c63b42d91ad4eafdf9ff23a835ebfa2ee4363921",
+          "size": 787072,
+          "ref": "v0.9.1"
+        }
       ]
     }
   },
@@ -317,6 +342,20 @@
       ],
       "repository": "bywilfried/Spliit-Cloud-Companion",
       "tag": "1.0.0"
+    },
+    {
+      "package": "com.bywilfried.tasks",
+      "versionCode": 151604,
+      "versionName": "0.9.1",
+      "name": "com.bywilfried.tasks_151604_d72a292d5913.apk",
+      "sha256": "d72a292d59134d2e1f7760c991206a45ab147fc11d8fbb90313483dce21ffe5a",
+      "size": 26349772,
+      "url": "https://github.com/bywilfried/My-tasks/releases/download/v0.9.1/Tasks-v0.9.1.apk",
+      "signers": [
+        "526f693c25c399b78671b6d8c1cb4927dfea021b9dfa7a913ba87057d9d70ff1"
+      ],
+      "repository": "bywilfried/My-tasks",
+      "tag": "v0.9.1"
     },
     {
       "package": "com.bywilfried.prime",
@@ -457,6 +496,20 @@
       ],
       "repository": "bywilfried/NotiFlow",
       "tag": "Release"
+    },
+    {
+      "package": "com.bywilfried.tasks",
+      "versionCode": 151602,
+      "versionName": "0.9.0",
+      "name": "com.bywilfried.tasks_151602_164038d7f320.apk",
+      "sha256": "164038d7f320cb591aa3921f37a2e65ad29c380ddf0197c0dfe1fb0b53b27e17",
+      "size": 26333065,
+      "url": "https://github.com/bywilfried/My-tasks/releases/download/v0.9.0/Tasks.v0.9.0.apk",
+      "signers": [
+        "526f693c25c399b78671b6d8c1cb4927dfea021b9dfa7a913ba87057d9d70ff1"
+      ],
+      "repository": "bywilfried/My-tasks",
+      "tag": "v0.9.0"
     }
   ],
   "repoFingerprint": "45856715E3E255BF1C2347FD9AE9C6E660208785635F514634787F944B843C1F"
