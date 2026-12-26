@@ -49,31 +49,50 @@ def summary(value):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
             out.write(value + "\n")
 
+def select_apk(app, release, rules):
+    """Select by actual Android identity, never by the release asset filename."""
+    matches = []
+    for asset in release["assets"]:
+        if asset["state"] != "uploaded" or not asset["name"].lower().endswith(".apk"):
+            continue
+        url = asset["browser_download_url"]
+        parsed = urllib.parse.urlsplit(url)
+        expected_path = "/" + app["repo"] + "/releases/download/"
+        if parsed.scheme != "https" or parsed.netloc != "github.com" or not parsed.path.lower().startswith(expected_path.lower()):
+            raise RuntimeError("Unexpected release URL: " + url)
+        data = get(url)
+        digest = sha(data)
+        if len(data) != asset["size"] or (asset.get("digest") and asset["digest"] != "sha256:"+digest):
+            raise RuntimeError("Release asset size/hash mismatch: " + asset["name"])
+        cache = WORK / "downloads"
+        cache.mkdir(exist_ok=True)
+        temp = cache / (str(asset["id"]) + ".apk")
+        temp.write_bytes(data)
+        try:
+            badging = run(tool("aapt"), "dump", "badging", str(temp))
+            pkg = re.search(r"^package: name='([^']+)' versionCode='(\d+)' versionName='([^']*)'", badging, re.M)
+            if not pkg or "application-debuggable" in badging or re.search(r"(?i)(?:^|[-_.\s])(?:dev|debug|nightly|alpha|beta|rc)(?:$|[-_.\s\d])", pkg[3]):
+                continue
+            for rule in rules:
+                if pkg[1] == rule["package"]:
+                    matches.append((asset, rule))
+        except subprocess.CalledProcessError:
+            summary("Skipping unreadable APK: " + asset["name"])
+    return matches
+
 def candidates(app):
     release = json.loads(get("https://api.github.com/repos/" + app["repo"] + "/releases/latest", api=True))
     if release["draft"] or release["prerelease"]:
         raise RuntimeError("Not an official release: " + app["repo"])
-    matches = [
-        (asset, rule) for asset in release["assets"] for rule in app["assets"]
-        if asset["state"] == "uploaded" and re.fullmatch(rule["pattern"], asset["name"])
-    ]
+    matches = select_apk(app, release, app["assets"])
     if len(matches) != 1:
-        raise RuntimeError(f"{app['repo']}: expected exactly one official APK; found {len(matches)}")
+        raise RuntimeError(f"{app['repo']}: expected exactly one official APK by package ID; found {len(matches)}")
     asset, rule = matches[0]
-    url = asset["browser_download_url"]
-    parsed = urllib.parse.urlsplit(url)
-    expected_path = "/" + app["repo"] + "/releases/download/"
-    if parsed.scheme != "https" or parsed.netloc != "github.com" or not parsed.path.lower().startswith(expected_path.lower()):
-        raise RuntimeError("Unexpected release URL: " + url)
     return app, release, asset, rule
 
-
-
 def historical_candidates(selected):
-    """Select published, non-prerelease APKs; inspect actual package/signer before inclusion."""
     result = []
     for app, latest_release, _, latest_rule in selected:
-        patterns = [rule["pattern"] for rule in app["assets"]] + app.get("historyPatterns", [])
         page = 1
         while True:
             api = "https://api.github.com/repos/" + app["repo"] + f"/releases?per_page=100&page={page}"
@@ -81,16 +100,12 @@ def historical_candidates(selected):
             for release in releases:
                 if release["id"] == latest_release["id"] or release["draft"] or release["prerelease"]:
                     continue
-                assets = [asset for asset in release["assets"] if asset["state"] == "uploaded"
-                          and any(re.fullmatch(pattern, asset["name"]) for pattern in patterns)]
-                if len(assets) != 1:
+                matches = select_apk(app, release, [latest_rule])
+                if len(matches) != 1:
                     summary(f"Skipping historical release {app['repo']} {release['tag_name']}: no unique matching APK")
                     continue
-                asset = assets[0]
-                parsed = urllib.parse.urlsplit(asset["browser_download_url"])
-                if parsed.scheme != "https" or parsed.netloc != "github.com" or not parsed.path.lower().startswith(("/"+app["repo"]+"/releases/download/").lower()):
-                    raise RuntimeError("Unexpected historical download URL")
-                result.append((app, release, asset, dict(latest_rule, historical=True)))
+                asset, rule = matches[0]
+                result.append((app, release, asset, dict(rule, historical=True)))
             if len(releases) < 100:
                 break
             page += 1
@@ -125,7 +140,8 @@ def discover_graphics(app, release_ref):
             for image in sorted(github_contents(app, item["path"]), key=lambda item:item["name"]):
                 if image["type"] == "file" and re.fullmatch(r"[A-Za-z0-9_.-]+\.(png|jpe?g)", image["name"], re.I):
                     add(image, "phoneScreenshots/" + image["name"])
-    add(github_contents(app, settings["releaseIcon"], ref=release_ref), "icon.png", ref=release_ref)
+    icon_path = settings.get("releaseIcon", folder + "/icon.png")
+    add(github_contents(app, icon_path, ref=release_ref), "icon.png", ref=release_ref)
     return sorted(graphics,key=lambda item:item["destination"])
 
 def stage_graphics(app, package, images, repo):
@@ -173,7 +189,7 @@ def inspect(candidates_list, repo, graphics):
     for app, release, asset, rule in candidates_list:
         historical = rule.get("historical", False)
         label = app["repo"] + " " + release["tag_name"]
-        data = get(asset["browser_download_url"])
+        data = (WORK / "downloads" / (str(asset["id"]) + ".apk")).read_bytes()
         digest = sha(data)
         if len(data) != asset["size"] or (asset.get("digest") and asset["digest"] != "sha256:"+digest):
             raise RuntimeError("Release asset size/hash mismatch: " + asset["name"])
