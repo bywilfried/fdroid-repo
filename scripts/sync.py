@@ -29,8 +29,23 @@ def get(url, api=False):
         headers["X-GitHub-Api-Version"] = "2022-11-28"
         if os.getenv("GH_TOKEN"):
             headers["Authorization"] = "Bearer " + os.environ["GH_TOKEN"]
-    with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=120) as response:
-        return response.read()
+    for attempt in range(5):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=120) as response:
+                return response.read()
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as error:
+            if isinstance(error, urllib.error.HTTPError) and error.code not in (429, 500, 502, 503, 504):
+                raise
+            if attempt == 4:
+                print(f"Download failed after 5 attempts: {url}: {error}", flush=True)
+                raise
+            delay = 2 ** (attempt + 1)
+            if isinstance(error, urllib.error.HTTPError):
+                retry_after = error.headers.get("Retry-After", "")
+                if retry_after.isdigit():
+                    delay = max(delay, min(int(retry_after), 120))
+            print(f"Temporary download error ({attempt + 1}/5): {url}: {error}; retry in {delay}s", flush=True)
+            time.sleep(delay)
 
 def run(*args, **kwargs):
     return subprocess.check_output(args, text=True, **kwargs)
