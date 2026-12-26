@@ -89,7 +89,7 @@
     "description": "An open-source Android task manager with customizable widgets, tag grouping, subtasks and reminders.",
     "assets": [
       {
-        "pattern": "Tasks\\.apk",
+        "pattern": "Tasks(?:\\.v[0-9]+(?:\\.[0-9]+)*(?:[-+][0-9A-Za-z.-]+)?)?\\.apk",
         "package": "com.bywilfried.tasks"
       }
     ],
