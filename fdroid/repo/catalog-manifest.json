@@ -6,11 +6,11 @@
     "assets": [
       {
         "repo": "bywilfried/Prime-launcher",
-        "tag": "v1.1.0",
-        "id": 918297687,
-        "updated": "2026-12-21T22:50:17Z",
-        "size": 18219702,
-        "digest": "sha256:e81941653b4a843e5bcf92a02c8b8cda20ed0aafb08257408dbb9ff1b86426fc"
+        "tag": "v1.2.0",
+        "id": 958740151,
+        "updated": "2026-12-28T13:47:05Z",
+        "size": 18355332,
+        "digest": "sha256:3bd163ee6ce5484e3159637f9de7fb036f7bd0081aea8608de9f3f5554dfba27"
       },
       {
         "repo": "bywilfried/Horloge-Android",
@@ -43,6 +43,14 @@
         "updated": "2026-12-26T13:23:12Z",
         "size": 26349772,
         "digest": "sha256:d72a292d59134d2e1f7760c991206a45ab147fc11d8fbb90313483dce21ffe5a"
+      },
+      {
+        "repo": "bywilfried/Prime-launcher",
+        "tag": "v1.1.0",
+        "id": 918297687,
+        "updated": "2026-12-21T22:50:17Z",
+        "size": 18219702,
+        "digest": "sha256:e81941653b4a843e5bcf92a02c8b8cda20ed0aafb08257408dbb9ff1b86426fc"
       },
       {
         "repo": "bywilfried/Prime-launcher",
@@ -140,7 +148,7 @@
           "destination": "icon.png",
           "sha": "e3aac2e41c0c02b8ae9e80ded4cbc89eb3ce9dee",
           "size": 14568,
-          "ref": "v1.1.0"
+          "ref": "v1.2.0"
         },
         {
           "path": "fastlane/metadata/android/en-US/images/phoneScreenshots/01.png",
@@ -289,17 +297,17 @@
   "apks": [
     {
       "package": "com.bywilfried.prime",
-      "versionCode": 13000000,
-      "versionName": "1.1.0",
-      "name": "com.bywilfried.prime_13000000_e81941653b4a.apk",
-      "sha256": "e81941653b4a843e5bcf92a02c8b8cda20ed0aafb08257408dbb9ff1b86426fc",
-      "size": 18219702,
-      "url": "https://github.com/bywilfried/Prime-launcher/releases/download/v1.1.0/Prime-Launcher-v1.1.0-Release.apk",
+      "versionCode": 14000000,
+      "versionName": "1.2.0",
+      "name": "com.bywilfried.prime_14000000_3bd163ee6ce5.apk",
+      "sha256": "3bd163ee6ce5484e3159637f9de7fb036f7bd0081aea8608de9f3f5554dfba27",
+      "size": 18355332,
+      "url": "https://github.com/bywilfried/Prime-launcher/releases/download/v1.2.0/Prime-Launcher-v1.2.0-Release.apk",
       "signers": [
         "14b0d14ca4d885db55356de0bdd9e1729158cb4c48b8f37cba2bfad5d0e6a80b"
       ],
       "repository": "bywilfried/Prime-launcher",
-      "tag": "v1.1.0"
+      "tag": "v1.2.0"
     },
     {
       "package": "com.bywilfried.clock",
@@ -356,6 +364,20 @@
       ],
       "repository": "bywilfried/My-tasks",
       "tag": "v0.9.1"
+    },
+    {
+      "package": "com.bywilfried.prime",
+      "versionCode": 13000000,
+      "versionName": "1.1.0",
+      "name": "com.bywilfried.prime_13000000_e81941653b4a.apk",
+      "sha256": "e81941653b4a843e5bcf92a02c8b8cda20ed0aafb08257408dbb9ff1b86426fc",
+      "size": 18219702,
+      "url": "https://github.com/bywilfried/Prime-launcher/releases/download/v1.1.0/Prime-Launcher-v1.1.0-Release.apk",
+      "signers": [
+        "14b0d14ca4d885db55356de0bdd9e1729158cb4c48b8f37cba2bfad5d0e6a80b"
+      ],
+      "repository": "bywilfried/Prime-launcher",
+      "tag": "v1.1.0"
     },
     {
       "package": "com.bywilfried.prime",
