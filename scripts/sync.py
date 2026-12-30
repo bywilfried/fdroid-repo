@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Stage official APKs, verify them, sign an F-Droid index and export an APK-free site."""
 import base64
+from datetime import datetime
 import hashlib
 import html
 import json
@@ -196,6 +197,42 @@ def write_icon(path):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR",struct.pack(">IIBBBBB",64,64,8,2,0,0,0)) + chunk(b"IDAT",zlib.compress(rows)) + chunk(b"IEND",b""))
 
+def release_timestamp_ms(release):
+    """Use the official GitHub publication date, never the download date."""
+    value = release.get("published_at")
+    if not isinstance(value, str) or not value:
+        raise ValueError("Missing publication date for release " + str(release.get("tag_name", "")))
+    published = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    if published.tzinfo is None or published.utcoffset() is None or published.timestamp() <= 0:
+        raise ValueError("Invalid publication date: " + value)
+    # GitHub release dates have second precision; fdroidserver preserves it.
+    return int(published.timestamp()) * 1000
+
+
+def verify_release_dates(repo, records, index_v2):
+    """Reject a generated catalogue if F-Droid loses the release dates."""
+    expected = {(r["package"], r["sha256"]): r["publishedAtMillis"] for r in records}
+    dates_by_package = {}
+    for (package, _), added in expected.items():
+        dates_by_package.setdefault(package, []).append(added)
+
+    index_v1 = json.loads((repo / "index-v1.json").read_text())
+    actual_v1 = {(package, apk["hash"].lower()): apk.get("added")
+                 for package, apks in index_v1["packages"].items() for apk in apks}
+    actual_v2 = {(package, version["file"]["sha256"].lower()): version.get("added")
+                 for package, details in index_v2["packages"].items()
+                 for version in details["versions"].values()}
+    if actual_v1 != expected or actual_v2 != expected:
+        raise RuntimeError("Index release dates do not match verified GitHub publication dates")
+
+    apps_v1 = {app["packageName"]: app for app in index_v1["apps"]}
+    for package, dates in dates_by_package.items():
+        for metadata in (apps_v1[package], index_v2["packages"][package]["metadata"]):
+            if metadata.get("added") != min(dates) or metadata.get("lastUpdated") != max(dates):
+                raise RuntimeError("Incorrect application added/lastUpdated date: " + package)
+    summary(f"Verified GitHub publication dates in both F-Droid indexes ({len(expected)} APKs).")
+
+
 def inspect(candidates_list, repo, graphics):
     records = []
     latest = {}
@@ -238,10 +275,16 @@ def inspect(candidates_list, repo, graphics):
             summary(f"- Skipped historical APK {label}: {error}")
             continue
         name = f"{pkg[1]}_{pkg[2]}_{digest[:12]}.apk"
-        temp.rename(repo / name)
+        published_ms = release_timestamp_ms(release)
+        staged = temp.rename(repo / name)
+        # fdroidserver 2.4.2 reads mtime with --use-date-from-apk.
+        # Set the timestamp only; the verified APK bytes stay untouched.
+        published_ns = published_ms * 1_000_000
+        os.utime(staged, ns=(published_ns, published_ns))
         record = {"package":pkg[1], "versionCode":int(pkg[2]), "versionName":pkg[3], "name":name,
                   "sha256":digest, "size":len(data), "url":asset["browser_download_url"], "signers":fingerprints,
-                  "repository":app["repo"], "tag":release["tag_name"]}
+                  "repository":app["repo"], "tag":release["tag_name"],
+                  "publishedAt":release["published_at"], "publishedAtMillis":published_ms}
         if not historical:
             stage_graphics(app, pkg[1], graphics[app["repo"]], repo)
             meta = {"Name": app["name"], "Summary": app["summary"], "Description": app["description"],
@@ -296,8 +339,8 @@ def main():
     url = os.getenv("FDROID_REPO_URL", "").rstrip("/")
     if url and (not url.startswith("https://") or urllib.parse.urlsplit(url).path != "/fdroid/repo"):
         raise RuntimeError("FDROID_REPO_URL must be https://HOST/fdroid/repo")
-    stamp = {"schema":1,"config":sha(APP_FILE.read_bytes()+Path(__file__).read_bytes()),"repoUrl":url,
-             "assets":[{"repo":a["repo"],"tag":r["tag_name"],"id":s["id"],"updated":s["updated_at"],"size":s["size"],"digest":s.get("digest")} for a,r,s,_ in selected]}
+    stamp = {"schema":2,"config":sha(APP_FILE.read_bytes()+Path(__file__).read_bytes()),"repoUrl":url,
+             "assets":[{"repo":a["repo"],"tag":r["tag_name"],"id":s["id"],"published":r["published_at"],"updated":s["updated_at"],"size":s["size"],"digest":s.get("digest")} for a,r,s,_ in selected]}
     stamp["graphics"] = graphics
     previous = None
     if url:
@@ -348,7 +391,7 @@ def main():
         certificate = subprocess.check_output(["keytool","-exportcert","-keystore",str(key),
                                                "-alias","fdroidrepo","-storepass:env","FDROID_KEYSTORE_PASSWORD"])
         repo_fingerprint = sha(certificate).upper()
-        subprocess.run(["fdroid","update","--create-metadata"],cwd=WORK,check=True)
+        subprocess.run(["fdroid","update","--create-metadata","--use-date-from-apk"],cwd=WORK,check=True)
     finally:
         cfg.unlink(missing_ok=True)
         key.unlink(missing_ok=True)
@@ -365,6 +408,7 @@ def main():
     expected = {r["name"]:(r["package"],r["sha256"]) for r in records}
     if indexed != expected:
         raise RuntimeError("Index and verified APK set differ")
+    verify_release_dates(repo, records, index)
     for record in records:
         metadata = index['packages'][record['package']]['metadata']
         if metadata.get('authorName') != 'by Wilfried':
