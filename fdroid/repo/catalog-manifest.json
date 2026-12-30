@@ -1,29 +1,32 @@
 {
   "source": {
-    "schema": 1,
-    "config": "d655b14a986556bb3d1a1f196fef1e4f05061f67b5c33ba704d6b0f795218012",
+    "schema": 2,
+    "config": "af56e660b3343e2f88c59345e3e97f275a5d134b6623f23e6835ce8e42274ff1",
     "repoUrl": "https://bywilfried-fdroid.netlify.app/fdroid/repo",
     "assets": [
       {
         "repo": "bywilfried/Prime-launcher",
         "tag": "v1.2.0",
         "id": 958740151,
+        "published": "2026-12-28T13:47:18Z",
         "updated": "2026-12-28T13:47:05Z",
         "size": 18355332,
         "digest": "sha256:3bd163ee6ce5484e3159637f9de7fb036f7bd0081aea8608de9f3f5554dfba27"
       },
       {
         "repo": "bywilfried/Horloge-Android",
-        "tag": "v1.4.0",
-        "id": 967333912,
-        "updated": "2026-12-29T20:32:33Z",
-        "size": 7462629,
-        "digest": "sha256:21961b403f2a87a2835e3dc05897bf22e8164010bf4b7d6c83f601998b5e905d"
+        "tag": "v1.5.0",
+        "id": 968115934,
+        "published": "2026-12-29T23:22:15Z",
+        "updated": "2026-12-29T23:22:10Z",
+        "size": 7474349,
+        "digest": "sha256:7738947186d27eea02b735f27f7ef15d1e7ac7552eb7a0eb18c57987d496fed1"
       },
       {
         "repo": "bywilfried/NotiFlow",
         "tag": "v5.0.0",
         "id": 910464496,
+        "published": "2026-12-20T12:00:30Z",
         "updated": "2026-12-20T12:00:30Z",
         "size": 5985556,
         "digest": "sha256:b24a5dec19d63cf01dcbbbd84e66f685f702b62092b5c0d6bf63e37076ebed93"
@@ -32,6 +35,7 @@
         "repo": "bywilfried/Spliit-Cloud-Companion",
         "tag": "1.0.0",
         "id": 559865206,
+        "published": "2026-09-06T17:35:50Z",
         "updated": "2026-09-12T19:59:11Z",
         "size": 1160491,
         "digest": "sha256:89b8336cec45e83dca2be96f46ccc2bfa49728dc209635947b2a1caa86d89410"
@@ -40,6 +44,7 @@
         "repo": "bywilfried/My-tasks",
         "tag": "v0.10.0",
         "id": 961587862,
+        "published": "2026-12-28T23:48:32Z",
         "updated": "2026-12-28T23:48:32Z",
         "size": 26385050,
         "digest": "sha256:100b0a4ee86b5a290ee4643e711d5f6b9e750d36ef3a0a7bb96f57769e35d048"
@@ -48,6 +53,7 @@
         "repo": "bywilfried/Prime-launcher",
         "tag": "v1.1.0",
         "id": 918297687,
+        "published": "2026-12-21T22:50:22Z",
         "updated": "2026-12-21T22:50:17Z",
         "size": 18219702,
         "digest": "sha256:e81941653b4a843e5bcf92a02c8b8cda20ed0aafb08257408dbb9ff1b86426fc"
@@ -56,6 +62,7 @@
         "repo": "bywilfried/Prime-launcher",
         "tag": "v1.0.0",
         "id": 914218979,
+        "published": "2026-12-21T05:43:56Z",
         "updated": "2026-12-21T05:43:56Z",
         "size": 18219702,
         "digest": "sha256:d066b9da3ddfbddaf27cf381f3b274697b4aa80aa3175afa6f1e4f7244345d57"
@@ -64,6 +71,7 @@
         "repo": "bywilfried/Prime-launcher",
         "tag": "v0.9.63",
         "id": 874162995,
+        "published": "2026-12-13T10:38:32Z",
         "updated": "2026-12-13T10:38:32Z",
         "size": 18177158,
         "digest": "sha256:b12a40547861988a7d46d2c7ed6042b59d9fe73662f5025e608ef846b54db115"
@@ -72,6 +80,7 @@
         "repo": "bywilfried/Prime-launcher",
         "tag": "v0.9.30",
         "id": 710385853,
+        "published": "2026-11-04T17:54:35Z",
         "updated": "2026-11-04T17:54:35Z",
         "size": 17782726,
         "digest": "sha256:fc3f5f6a5a5c435b5f5e1e14156949b885c890189cec67f7cbfab47d1a708dd7"
@@ -80,6 +89,7 @@
         "repo": "bywilfried/Prime-launcher",
         "tag": "v0.9.1",
         "id": 665934034,
+        "published": "2026-10-22T10:01:52Z",
         "updated": "2026-10-22T13:16:33Z",
         "size": 17738702,
         "digest": "sha256:c46795cb2344f2190d2f7b4ecb11e2133e94ccf9c07c6deea05baa74fc2f8b9b"
@@ -88,14 +98,25 @@
         "repo": "bywilfried/Prime-launcher",
         "tag": "v0.8.25",
         "id": 638564280,
+        "published": "2026-10-13T23:37:30Z",
         "updated": "2026-10-22T13:17:01Z",
         "size": 17672947,
         "digest": "sha256:784664d4fea6279b59a017499d2d57eadb575e019102cbea1a06a0ab4ccd2119"
       },
       {
         "repo": "bywilfried/Horloge-Android",
+        "tag": "v1.4.0",
+        "id": 967333912,
+        "published": "2026-12-29T20:26:27Z",
+        "updated": "2026-12-29T20:32:33Z",
+        "size": 7462629,
+        "digest": "sha256:21961b403f2a87a2835e3dc05897bf22e8164010bf4b7d6c83f601998b5e905d"
+      },
+      {
+        "repo": "bywilfried/Horloge-Android",
         "tag": "v1.3.0",
         "id": 961767816,
+        "published": "2026-12-29T00:30:20Z",
         "updated": "2026-12-29T00:30:15Z",
         "size": 7401567,
         "digest": "sha256:434654af4a1b3efca76301a0d2423946cb4189d9b806b2c14b044aad0c38a08f"
@@ -104,6 +125,7 @@
         "repo": "bywilfried/Horloge-Android",
         "tag": "v1.2.1",
         "id": 923636502,
+        "published": "2026-12-22T19:57:56Z",
         "updated": "2026-12-22T19:57:51Z",
         "size": 7608057,
         "digest": "sha256:9163e9f033f0b16d739570212b52a43c1e9305ff80a068030fbac4b997afe4b0"
@@ -112,6 +134,7 @@
         "repo": "bywilfried/Horloge-Android",
         "tag": "v1.2.0",
         "id": 918231845,
+        "published": "2026-12-21T22:33:22Z",
         "updated": "2026-12-21T22:33:16Z",
         "size": 7608036,
         "digest": "sha256:5142cada7c86e6b54b330dd0afed52686dfc4b4c8749259ef2fe0d1196d62f8d"
@@ -120,6 +143,7 @@
         "repo": "bywilfried/Horloge-Android",
         "tag": "V1.1.1",
         "id": 897026859,
+        "published": "2026-12-17T17:44:48Z",
         "updated": "2026-12-17T17:43:29Z",
         "size": 7571766,
         "digest": "sha256:65172543b9dbd97a3c20f073bcf72c033c5e2afd87808bb6318972f752afbba4"
@@ -128,6 +152,7 @@
         "repo": "bywilfried/Horloge-Android",
         "tag": "V1.1.0",
         "id": 896995142,
+        "published": "2026-12-17T14:19:20Z",
         "updated": "2026-12-17T17:35:47Z",
         "size": 7571760,
         "digest": "sha256:b8cde3ac4ecac38517d264724d063a18aa71dda37f9ac43210832f4869a16b47"
@@ -136,6 +161,7 @@
         "repo": "bywilfried/Horloge-Android",
         "tag": "V1.0.0",
         "id": 894934838,
+        "published": "2026-12-17T09:00:59Z",
         "updated": "2026-12-17T09:00:50Z",
         "size": 7443073,
         "digest": "sha256:fbdfa72823e45d853936658d9b307458c5ea0b6c0851d61f1ba90520981a4b95"
@@ -144,6 +170,7 @@
         "repo": "bywilfried/NotiFlow",
         "tag": "Release",
         "id": 665066261,
+        "published": "2026-10-22T07:57:09Z",
         "updated": "2026-10-22T07:38:53Z",
         "size": 5770710,
         "digest": "sha256:4e3928094bf1c6eeb5ce96be228b173c086433cd534aa2b6d8fa17054dbccf3d"
@@ -152,6 +179,7 @@
         "repo": "bywilfried/My-tasks",
         "tag": "v0.9.1",
         "id": 946583103,
+        "published": "2026-12-26T13:22:45Z",
         "updated": "2026-12-26T13:23:12Z",
         "size": 26349772,
         "digest": "sha256:d72a292d59134d2e1f7760c991206a45ab147fc11d8fbb90313483dce21ffe5a"
@@ -160,6 +188,7 @@
         "repo": "bywilfried/My-tasks",
         "tag": "v0.9.0",
         "id": 945468494,
+        "published": "2026-12-26T09:03:28Z",
         "updated": "2026-12-26T09:03:28Z",
         "size": 26333065,
         "digest": "sha256:164038d7f320cb591aa3921f37a2e65ad29c380ddf0197c0dfe1fb0b53b27e17"
@@ -216,7 +245,7 @@
           "destination": "icon.png",
           "sha": "2ed5394ee6c9c0a694940cc80067660c820f4cfb",
           "size": 148083,
-          "ref": "v1.4.0"
+          "ref": "v1.5.0"
         },
         {
           "path": "fdroid/metadata/android/en-US/images/phoneScreenshots/01-alarmes.png",
@@ -331,21 +360,25 @@
         "14b0d14ca4d885db55356de0bdd9e1729158cb4c48b8f37cba2bfad5d0e6a80b"
       ],
       "repository": "bywilfried/Prime-launcher",
-      "tag": "v1.2.0"
+      "tag": "v1.2.0",
+      "publishedAt": "2026-12-28T13:47:18Z",
+      "publishedAtMillis": 1798465638000
     },
     {
       "package": "com.bywilfried.clock",
-      "versionCode": 2048,
-      "versionName": "1.4.0",
-      "name": "com.bywilfried.clock_2048_21961b403f2a.apk",
-      "sha256": "21961b403f2a87a2835e3dc05897bf22e8164010bf4b7d6c83f601998b5e905d",
-      "size": 7462629,
-      "url": "https://github.com/bywilfried/Horloge-Android/releases/download/v1.4.0/Clock_1.4.0-release.apk",
+      "versionCode": 2049,
+      "versionName": "1.5.0",
+      "name": "com.bywilfried.clock_2049_7738947186d2.apk",
+      "sha256": "7738947186d27eea02b735f27f7ef15d1e7ac7552eb7a0eb18c57987d496fed1",
+      "size": 7474349,
+      "url": "https://github.com/bywilfried/Horloge-Android/releases/download/v1.5.0/Clock_1.5.0-release.apk",
       "signers": [
         "cbd015a53352e1c7c3d7d0d113c488ede87a93850be2ee60c942271ed332a6ef"
       ],
       "repository": "bywilfried/Horloge-Android",
-      "tag": "v1.4.0"
+      "tag": "v1.5.0",
+      "publishedAt": "2026-12-29T23:22:15Z",
+      "publishedAtMillis": 1798586535000
     },
     {
       "package": "com.bywilfried.notiflow",
@@ -359,7 +392,9 @@
         "3059e01884d0e72ecbe38e68352899d3176f8e866ef3e3af5c026f8355992d84"
       ],
       "repository": "bywilfried/NotiFlow",
-      "tag": "v5.0.0"
+      "tag": "v5.0.0",
+      "publishedAt": "2026-12-20T12:00:30Z",
+      "publishedAtMillis": 1797768030000
     },
     {
       "package": "cloud.spliit.companion.twa",
@@ -373,7 +408,9 @@
         "4b64ebc7ebe7f70c263c681d4386c9cd7b399b1d245d16bccc473542f5bfd52f"
       ],
       "repository": "bywilfried/Spliit-Cloud-Companion",
-      "tag": "1.0.0"
+      "tag": "1.0.0",
+      "publishedAt": "2026-09-06T17:35:50Z",
+      "publishedAtMillis": 1788716150000
     },
     {
       "package": "com.bywilfried.tasks",
@@ -387,7 +424,9 @@
         "526f693c25c399b78671b6d8c1cb4927dfea021b9dfa7a913ba87057d9d70ff1"
       ],
       "repository": "bywilfried/My-tasks",
-      "tag": "v0.10.0"
+      "tag": "v0.10.0",
+      "publishedAt": "2026-12-28T23:48:32Z",
+      "publishedAtMillis": 1798501712000
     },
     {
       "package": "com.bywilfried.prime",
@@ -401,7 +440,9 @@
         "14b0d14ca4d885db55356de0bdd9e1729158cb4c48b8f37cba2bfad5d0e6a80b"
       ],
       "repository": "bywilfried/Prime-launcher",
-      "tag": "v1.1.0"
+      "tag": "v1.1.0",
+      "publishedAt": "2026-12-21T22:50:22Z",
+      "publishedAtMillis": 1797893422000
     },
     {
       "package": "com.bywilfried.prime",
@@ -415,7 +456,9 @@
         "14b0d14ca4d885db55356de0bdd9e1729158cb4c48b8f37cba2bfad5d0e6a80b"
       ],
       "repository": "bywilfried/Prime-launcher",
-      "tag": "v1.0.0"
+      "tag": "v1.0.0",
+      "publishedAt": "2026-12-21T05:43:56Z",
+      "publishedAtMillis": 1797831836000
     },
     {
       "package": "com.bywilfried.prime",
@@ -429,7 +472,9 @@
         "14b0d14ca4d885db55356de0bdd9e1729158cb4c48b8f37cba2bfad5d0e6a80b"
       ],
       "repository": "bywilfried/Prime-launcher",
-      "tag": "v0.9.63"
+      "tag": "v0.9.63",
+      "publishedAt": "2026-12-13T10:38:32Z",
+      "publishedAtMillis": 1797158312000
     },
     {
       "package": "com.bywilfried.prime",
@@ -443,7 +488,9 @@
         "14b0d14ca4d885db55356de0bdd9e1729158cb4c48b8f37cba2bfad5d0e6a80b"
       ],
       "repository": "bywilfried/Prime-launcher",
-      "tag": "v0.9.30"
+      "tag": "v0.9.30",
+      "publishedAt": "2026-11-04T17:54:35Z",
+      "publishedAtMillis": 1793814875000
     },
     {
       "package": "com.bywilfried.prime",
@@ -457,7 +504,9 @@
         "14b0d14ca4d885db55356de0bdd9e1729158cb4c48b8f37cba2bfad5d0e6a80b"
       ],
       "repository": "bywilfried/Prime-launcher",
-      "tag": "v0.9.1"
+      "tag": "v0.9.1",
+      "publishedAt": "2026-10-22T10:01:52Z",
+      "publishedAtMillis": 1792663312000
     },
     {
       "package": "com.bywilfried.prime",
@@ -471,7 +520,25 @@
         "14b0d14ca4d885db55356de0bdd9e1729158cb4c48b8f37cba2bfad5d0e6a80b"
       ],
       "repository": "bywilfried/Prime-launcher",
-      "tag": "v0.8.25"
+      "tag": "v0.8.25",
+      "publishedAt": "2026-10-13T23:37:30Z",
+      "publishedAtMillis": 1791934650000
+    },
+    {
+      "package": "com.bywilfried.clock",
+      "versionCode": 2048,
+      "versionName": "1.4.0",
+      "name": "com.bywilfried.clock_2048_21961b403f2a.apk",
+      "sha256": "21961b403f2a87a2835e3dc05897bf22e8164010bf4b7d6c83f601998b5e905d",
+      "size": 7462629,
+      "url": "https://github.com/bywilfried/Horloge-Android/releases/download/v1.4.0/Clock_1.4.0-release.apk",
+      "signers": [
+        "cbd015a53352e1c7c3d7d0d113c488ede87a93850be2ee60c942271ed332a6ef"
+      ],
+      "repository": "bywilfried/Horloge-Android",
+      "tag": "v1.4.0",
+      "publishedAt": "2026-12-29T20:26:27Z",
+      "publishedAtMillis": 1798575987000
     },
     {
       "package": "com.bywilfried.clock",
@@ -485,7 +552,9 @@
         "cbd015a53352e1c7c3d7d0d113c488ede87a93850be2ee60c942271ed332a6ef"
       ],
       "repository": "bywilfried/Horloge-Android",
-      "tag": "v1.3.0"
+      "tag": "v1.3.0",
+      "publishedAt": "2026-12-29T00:30:20Z",
+      "publishedAtMillis": 1798504220000
     },
     {
       "package": "com.bywilfried.clock",
@@ -499,7 +568,9 @@
         "cbd015a53352e1c7c3d7d0d113c488ede87a93850be2ee60c942271ed332a6ef"
       ],
       "repository": "bywilfried/Horloge-Android",
-      "tag": "v1.2.1"
+      "tag": "v1.2.1",
+      "publishedAt": "2026-12-22T19:57:56Z",
+      "publishedAtMillis": 1797969476000
     },
     {
       "package": "com.bywilfried.clock",
@@ -513,7 +584,9 @@
         "cbd015a53352e1c7c3d7d0d113c488ede87a93850be2ee60c942271ed332a6ef"
       ],
       "repository": "bywilfried/Horloge-Android",
-      "tag": "v1.2.0"
+      "tag": "v1.2.0",
+      "publishedAt": "2026-12-21T22:33:22Z",
+      "publishedAtMillis": 1797892402000
     },
     {
       "package": "com.bywilfried.clock",
@@ -527,7 +600,9 @@
         "cbd015a53352e1c7c3d7d0d113c488ede87a93850be2ee60c942271ed332a6ef"
       ],
       "repository": "bywilfried/Horloge-Android",
-      "tag": "V1.1.1"
+      "tag": "V1.1.1",
+      "publishedAt": "2026-12-17T17:44:48Z",
+      "publishedAtMillis": 1797529488000
     },
     {
       "package": "com.bywilfried.clock",
@@ -541,7 +616,9 @@
         "cbd015a53352e1c7c3d7d0d113c488ede87a93850be2ee60c942271ed332a6ef"
       ],
       "repository": "bywilfried/Horloge-Android",
-      "tag": "V1.1.0"
+      "tag": "V1.1.0",
+      "publishedAt": "2026-12-17T14:19:20Z",
+      "publishedAtMillis": 1797517160000
     },
     {
       "package": "com.bywilfried.clock",
@@ -555,7 +632,9 @@
         "cbd015a53352e1c7c3d7d0d113c488ede87a93850be2ee60c942271ed332a6ef"
       ],
       "repository": "bywilfried/Horloge-Android",
-      "tag": "V1.0.0"
+      "tag": "V1.0.0",
+      "publishedAt": "2026-12-17T09:00:59Z",
+      "publishedAtMillis": 1797498059000
     },
     {
       "package": "com.bywilfried.notiflow",
@@ -569,7 +648,9 @@
         "3059e01884d0e72ecbe38e68352899d3176f8e866ef3e3af5c026f8355992d84"
       ],
       "repository": "bywilfried/NotiFlow",
-      "tag": "Release"
+      "tag": "Release",
+      "publishedAt": "2026-10-22T07:57:09Z",
+      "publishedAtMillis": 1792655829000
     },
     {
       "package": "com.bywilfried.tasks",
@@ -583,7 +664,9 @@
         "526f693c25c399b78671b6d8c1cb4927dfea021b9dfa7a913ba87057d9d70ff1"
       ],
       "repository": "bywilfried/My-tasks",
-      "tag": "v0.9.1"
+      "tag": "v0.9.1",
+      "publishedAt": "2026-12-26T13:22:45Z",
+      "publishedAtMillis": 1798291365000
     },
     {
       "package": "com.bywilfried.tasks",
@@ -597,7 +680,9 @@
         "526f693c25c399b78671b6d8c1cb4927dfea021b9dfa7a913ba87057d9d70ff1"
       ],
       "repository": "bywilfried/My-tasks",
-      "tag": "v0.9.0"
+      "tag": "v0.9.0",
+      "publishedAt": "2026-12-26T09:03:28Z",
+      "publishedAtMillis": 1798275808000
     }
   ],
   "repoFingerprint": "45856715E3E255BF1C2347FD9AE9C6E660208785635F514634787F944B843C1F"
