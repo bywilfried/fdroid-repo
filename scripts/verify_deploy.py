@@ -18,6 +18,15 @@ def fetch(url, fresh=False):
     with urllib.request.urlopen(request,timeout=120) as response:
         return response.read(),response.geturl()
 
+# The two public web entry points must also serve the current generated page.
+for path, page_url in ((Path("public/index.html"), sys.argv[1].rstrip("/") + "/"),
+                       (repo / "index.html", base + "/index.html")):
+    expected = path.read_bytes()
+    actual, _ = fetch(page_url + "?verify=" + hashlib.sha256(expected).hexdigest(), fresh=True)
+    if actual != expected:
+        raise RuntimeError("Published web page differs: " + page_url)
+    print("Verified web page", page_url, flush=True)
+
 # Signed index files must match the generated outputs byte for byte.
 for name in ("entry.jar","index-v1.jar","index-v2.json"):
     expected=(repo/name).read_bytes()

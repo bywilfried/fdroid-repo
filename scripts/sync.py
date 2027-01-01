@@ -3,7 +3,6 @@
 import base64
 from datetime import datetime
 import hashlib
-import html
 import json
 import os
 from pathlib import Path
@@ -17,6 +16,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import zlib
+from catalogue import render_catalogue, TEMPLATE
 
 ROOT = Path(__file__).resolve().parents[1]
 WORK = ROOT / ".work"
@@ -339,7 +339,7 @@ def main():
     url = os.getenv("FDROID_REPO_URL", "").rstrip("/")
     if url and (not url.startswith("https://") or urllib.parse.urlsplit(url).path != "/fdroid/repo"):
         raise RuntimeError("FDROID_REPO_URL must be https://HOST/fdroid/repo")
-    stamp = {"schema":2,"config":sha(APP_FILE.read_bytes()+Path(__file__).read_bytes()),"repoUrl":url,
+    stamp = {"schema":2,"config":sha(APP_FILE.read_bytes()+Path(__file__).read_bytes()+TEMPLATE.read_bytes()+Path(__file__).with_name("catalogue.py").read_bytes()),"repoUrl":url,
              "assets":[{"repo":a["repo"],"tag":r["tag_name"],"id":s["id"],"published":r["published_at"],"updated":s["updated_at"],"size":s["size"],"digest":s.get("digest")} for a,r,s,_ in selected]}
     stamp["graphics"] = graphics
     previous = None
@@ -434,10 +434,8 @@ def main():
     (PUBLIC / "_redirects").write_text("\n".join(redirects)+"\n")
     (PUBLIC / "_headers").write_text("/fdroid/repo/*\n  Cache-Control: public, max-age=60\n")
     (target / "catalog-manifest.json").write_text(json.dumps({"source":stamp,"apks":records,"repoFingerprint":repo_fingerprint},indent=2))
-    link = html.escape(url + "?fingerprint=" + repo_fingerprint)
     summary("Repository fingerprint: " + repo_fingerprint)
-    items = "".join("<li>"+html.escape(r["repository"].split("/")[-1])+" "+html.escape(r["versionName"])+"</li>" for r in latest_per_repo(records).values())
-    page = f'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>by Wilfried Apps</title><h1>by Wilfried Apps</h1><p><a href="https://fdroid.link/#{link}" style="display:inline-block;padding:12px 18px;border-radius:8px;background:#215b38;color:white;text-decoration:none;font-weight:bold">Add to F-Droid / Neo Store</a></p><p>Or add the repository manually using this address:</p><p style="overflow-wrap:anywhere"><a href="{link}">{link}</a></p><ul>{items}</ul></html>'
+    page = render_catalogue(apps, latest_per_repo(records), index, url, repo_fingerprint)
     (PUBLIC / "index.html").write_text(page)
     (target / "index.html").write_text(page)
     if list(PUBLIC.rglob("*.apk")):
