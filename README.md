@@ -1,50 +1,129 @@
 # by Wilfried Apps — F-Droid repository
 
-A single GitHub Actions workflow tracks official, published GitHub releases (no draft, prerelease, debug or nightly APKs):
+A personal F-Droid repository for open-source Android applications maintained by [by Wilfried](https://github.com/bywilfried).
 
-| Application | GitHub |
-|---|---|
-| Prime Launcher | [Prime-launcher](https://github.com/bywilfried/Prime-launcher/releases) |
-| Horloge Android | [Horloge-Android](https://github.com/bywilfried/Horloge-Android/releases) |
-| NotiFlow | [NotiFlow](https://github.com/bywilfried/NotiFlow/releases) |
-| Spliit Cloud Companion | [Spliit-Cloud-Companion](https://github.com/bywilfried/Spliit-Cloud-Companion/releases) |
+Install and update official releases from a single catalogue, without having to check each project's GitHub releases separately.
 
-## How it works
+[![Add F-Droid / Neo Store repository](https://img.shields.io/badge/F--Droid%20%2F%20Neo%20Store-Add%20repository-287b45)](https://fdroid.link/#https://bywilfried-fdroid.netlify.app/fdroid/repo?fingerprint=45856715E3E255BF1C2347FD9AE9C6E660208785635F514634787F944B843C1F)
+[![Browse catalogue](https://img.shields.io/badge/Catalogue-Browse%20apps-287b45)](https://bywilfried-fdroid.netlify.app/)
+[![Synchronization](https://github.com/bywilfried/fdroid-repo/actions/workflows/sync.yml/badge.svg)](https://github.com/bywilfried/fdroid-repo/actions/workflows/sync.yml)
 
-The workflow selects the latest official release via GitHub's releases API, downloads the APK temporarily, checks its size/digest, signature and Android package, then uses fdroidserver to generate signed indexes. Netlify hosts **only** the static catalogue, icons, and explicit HTTP 302 redirects to the original GitHub release assets. No duplicated APKs are deployed. Launcher icons are synchronized from explicit Android resource paths in the latest official release tag (configured in `apps.json`), not potentially outdated Fastlane icons. Phone screenshots and other store graphics are synchronized from each application's public `main` branch (Fastlane / metadata directories). All graphics are included in the signed index and checked after deployment. Changes to image Git blob hashes trigger a catalogue refresh even without a new APK release. Spliit Cloud Companion has no screenshots until they are provided. Horloge Android uses the dedicated `fdroid/metadata/android/en-US/images/phoneScreenshots/` directory in its application repository to avoid distributing inherited upstream screenshots; until fork-specific images are uploaded, no screenshots are published for Horloge.
+## Installation
 
-All available official GitHub releases with the same package ID and signing certificate as the latest release are indexed; older APKs with different identifiers, signatures, debug builds or duplicate version codes are omitted and logged. The metadata uses the common publisher name `by Wilfried` to group related apps. Package IDs and signing certificates are checked against the previously published manifest before replacing it. The first run trusts the official GitHub owner and lists the verified fingerprints; optionally pin each known certificate with `signer_sha256` in the matching rule in `apps.json`. Prime's published Release and Stable assets have separate package IDs: switching between them requires intentional migration after initial deployment, not a transparent Android update.
+1. Install an F-Droid-compatible client, such as [F-Droid](https://f-droid.org/), [Neo Store](https://github.com/NeoApplications/Neo-Store) or [Droid-ify](https://github.com/Droid-ify/client).
+2. On your Android device, use the **Add repository** link above or visit the [catalogue](https://bywilfried-fdroid.netlify.app/).
+3. Confirm the repository addition, enable it if your client leaves it disabled, and refresh the catalogue.
 
-## One-time setup
+Alternatively, add the following repository URL manually:
 
-1. Create a **dedicated** Netlify site (do not reuse your main website: the workflow replaces its published files). Set its domain, e.g. `fdroid.bywilfried.fr`, or use its default `*.netlify.app` domain. Make sure HTTPS works.
-2. Link the dedicated Netlify project to `bywilfried/fdroid-repo` with production branch `netlify`, no build command, and publish directory `.` (repository root). The branch contains only the generated public site, plus a minimal `netlify.toml`. The canonical URL defaults to `https://bywilfried-fdroid.netlify.app/fdroid/repo`; before distributing it you may override `FDROID_REPO_URL` in [GitHub Actions variables](https://github.com/bywilfried/fdroid-repo/settings/variables/actions). No Netlify personal access token is required.
-3. Generate a **new, separate repository signing key** on a trusted device with Java installed. Do not reuse any app signing key. Use a strong password and enter the same password for the key and keystore:
+```text
+https://bywilfried-fdroid.netlify.app/fdroid/repo?fingerprint=45856715E3E255BF1C2347FD9AE9C6E660208785635F514634787F944B843C1F
+```
+
+**Repository signing certificate — SHA-256:**
+
+```text
+45856715E3E255BF1C2347FD9AE9C6E660208785635F514634787F944B843C1F
+```
+
+Verify this fingerprint when adding the repository. It identifies the catalogue signing certificate, not the individual APK signing certificates.
+
+## Available applications
+
+| Application | Description | GitHub |
+|---|---|---|
+| **Prime Launcher** | Customizable Android launcher | [Source](https://github.com/bywilfried/Prime-launcher) · [Latest release](https://github.com/bywilfried/Prime-launcher/releases/latest) · [All releases](https://github.com/bywilfried/Prime-launcher/releases) |
+| **Clock for Android (Horloge Android)** | Clock, alarms, timers and stopwatch | [Source](https://github.com/bywilfried/Horloge-Android) · [Latest release](https://github.com/bywilfried/Horloge-Android/releases/latest) · [All releases](https://github.com/bywilfried/Horloge-Android/releases) |
+| **NotiFlow** | Manage and filter notifications | [Source](https://github.com/bywilfried/NotiFlow) · [Latest release](https://github.com/bywilfried/NotiFlow/releases/latest) · [All releases](https://github.com/bywilfried/NotiFlow/releases) |
+| **Spliit Cloud Companion** | Android companion for Spliit Cloud | [Source](https://github.com/bywilfried/Spliit-Cloud-Companion) · [Latest release](https://github.com/bywilfried/Spliit-Cloud-Companion/releases/latest) · [All releases](https://github.com/bywilfried/Spliit-Cloud-Companion/releases) |
+| **Tasks** | Organize tasks, reminders, lists and tags | [Source](https://github.com/bywilfried/My-tasks) · [Latest release](https://github.com/bywilfried/My-tasks/releases/latest) · [All releases](https://github.com/bywilfried/My-tasks/releases) |
+
+The latest indexed versions are shown in the [live catalogue](https://bywilfried-fdroid.netlify.app/). The GitHub release links may show a newer version before the next successful catalogue synchronization.
+
+### About the projects
+
+These applications are maintained to address personal needs and shared with the open-source community. Some are forks that add features or customization outside the scope of their upstream projects. See each project's README for its origins, features, license and contribution information.
+
+## Updates and distribution
+
+- The catalogue follows the latest published, non-draft, non-prerelease GitHub release of each configured project.
+- APK selection is based on the actual Android package ID, not on a specific APK filename or version naming convention. Debuggable APKs and identifiable development or prerelease version names are excluded. The latest release must contain exactly one matching production APK.
+- Compatible historical releases are included when they have the same package ID and signing certificates as the latest release and a distinct, older version code.
+- Version publication dates come from the original GitHub release's `published_at` timestamp, rather than the date the APK was downloaded or the catalogue regenerated.
+- The [synchronization workflow](https://github.com/bywilfried/fdroid-repo/actions/workflows/sync.yml) is scheduled hourly at minute **20 (UTC)**. GitHub Actions may delay scheduled runs, so updates are not guaranteed at an exact time.
+- Launcher icons are taken from the configured Android resource paths in the published release tags; screenshots and other configured store graphics are synchronized from each application's public `main` branch. Graphics changes can trigger a catalogue refresh without a new APK release. Screenshots are omitted when not supplied.
+
+The catalogue is generated by fdroidserver and signed using a dedicated repository key. Netlify hosts the indexes, graphics and HTTP 302 redirects; the APKs themselves are downloaded directly from the original GitHub release assets. No duplicate APKs are deployed to Netlify.
+
+## Security and integrity
+
+The synchronization checks APK size, available GitHub SHA-256 digests, package identity, version codes and APK signatures. Once a catalogue has been published, subsequent updates must retain the same package IDs and signing certificates. Replacing an APK without changing its version code, downgrading the latest version or unexpectedly changing package identity/signature stops publication.
+
+The generated indexes are checked against the verified APKs, release dates and store metadata. The deployment workflow also verifies the published catalogue and download redirects.
+
+- [Published catalogue manifest](https://github.com/bywilfried/fdroid-repo/blob/netlify/fdroid/repo/catalog-manifest.json) — indexed versions, package IDs, APK hashes, signing fingerprints and original release URLs.
+- [Synchronization history](https://github.com/bywilfried/fdroid-repo/actions/workflows/sync.yml) — public workflow runs and verification logs.
+- [Application configuration](apps.json) — allowed package IDs, optional signer pins, metadata and graphics sources.
+
+This is an independent third-party repository, not the official F-Droid repository. It distributes developer-published builds rather than rebuilding the applications from source. Client support for redirected APK downloads may vary.
+
+## Support and feedback
+
+- For an application-specific bug or feature request, use the corresponding project's GitHub issue tracker.
+- For catalogue, synchronization or download problems, [open an issue in this repository](https://github.com/bywilfried/fdroid-repo/issues).
+- [☕ Support development](https://buymeacoffee.com/bywilfried).
+
+## Maintainer documentation
+
+<details>
+<summary>Deployment and initial setup</summary>
+
+### Architecture
+
+The `main` branch contains the application configuration, scripts and workflow. The `netlify` branch contains only the generated public catalogue and a minimal Netlify configuration.
+
+### One-time setup
+
+1. Create a **dedicated** Netlify site with HTTPS enabled. Do not reuse your main website: publication replaces its deployed files.
+2. Connect the Netlify site to this GitHub repository, with production branch `netlify`, no build command and publish directory `.`. The default canonical URL is `https://bywilfried-fdroid.netlify.app/fdroid/repo`. Set the repository variable `FDROID_REPO_URL` before distribution if using a different HTTPS host with the `/fdroid/repo` path. No Netlify personal access token is required.
+3. On a trusted device with Java, generate a **separate repository signing key**. Do not reuse an application signing key. Use a strong password and the same password for the key and keystore:
 
    ```bash
    keytool -genkeypair -storetype JKS -keystore repo.jks -alias fdroidrepo -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=by Wilfried Apps"
    base64 -w0 repo.jks
    ```
 
-   On Windows PowerShell, get the Base64 value with:
+   On Windows PowerShell:
 
    ```powershell
    [Convert]::ToBase64String([IO.File]::ReadAllBytes((Resolve-Path .\repo.jks)))
    ```
 
-   Keep an encrypted backup of the JKS file and password; losing it means clients cannot trust future updates. Never commit the key, Base64 value, or password.
+   Keep an encrypted backup of the keystore and password. Never commit the keystore, Base64 value or password.
 
-4. In [GitHub Actions secrets](https://github.com/bywilfried/fdroid-repo/settings/secrets/actions) create:
-   - `FDROID_KEYSTORE_BASE64`: the single-line Base64 value from step 3.
-   - `FDROID_KEYSTORE_PASSWORD`: the chosen password.
-   - Optional only if the Git integration does not trigger deploys: `NETLIFY_BUILD_HOOK`, the unique build hook URL of the dedicated project targeting branch `netlify`. Treat the URL as sensitive; do not use a personal access token.
-5. In [Actions](https://github.com/bywilfried/fdroid-repo/actions), run **Synchronize official releases** with `publish` unchecked. Without signing secrets it performs APK verification only; with both signing secrets it builds a downloadable signed catalogue artifact without publishing anything. Check the logs and signing fingerprints.
-6. Run again with `publish` checked to push the signed site to the `netlify` branch and verify the site after Netlify deploys; Hourly scheduled publication is enabled by default (at minute 55); set the GitHub Actions repository variable `FDROID_AUTO_PUBLISH` to `false` only if you want to pause it. Change detection skips deployment when the published manifest is unchanged, avoiding unnecessary Netlify deploys.
+4. In [GitHub Actions secrets](https://github.com/bywilfried/fdroid-repo/settings/secrets/actions), configure:
+   - `FDROID_KEYSTORE_BASE64`: single-line Base64 keystore.
+   - `FDROID_KEYSTORE_PASSWORD`: keystore and key password.
+   - Optional `NETLIFY_BUILD_HOOK`: sensitive, project-specific build hook URL targeting the `netlify` branch, only if Git integration does not trigger deployment.
+5. Run [Synchronize official releases](https://github.com/bywilfried/fdroid-repo/actions/workflows/sync.yml) with `publish` unchecked and `force` checked for an initial validation. Without signing secrets, the workflow verifies the APKs only. With signing secrets, it creates a signed static catalogue artifact.
+6. Run the workflow with `publish` checked to publish to the `netlify` branch and verify the deployment. Compare the published repository fingerprint with the output of:
 
-The published page contains the repository URL including its signing fingerprint. Users should add this URL to F-Droid. Verify the repository fingerprint before sharing it, e.g. with `keytool -list -v -keystore repo.jks -alias fdroidrepo`. Test adding the repository and installing/updating an app in F-Droid and Droid-ify on a device: HTTP redirects are not yet verified with every Android client. If a client cannot follow redirects, a conventional APK mirror may be needed.
+   ```bash
+   keytool -list -v -keystore repo.jks -alias fdroidrepo
+   ```
 
-No changes are required in the four application repositories. Modify `apps.json` to add new apps or adjust official asset patterns. A signed static site artifact is available when the signing secrets and URL are set; it may also be deployed manually to Netlify.
+7. Test repository addition, installation and updates in the intended clients before sharing the URL.
 
-## Safety
+### Routine maintenance
 
-Do not print secrets in logs. Changing the signing key or canonical URL after distribution is a migration, not a regular update. A mismatch or replaced APK with an unchanged version code stops the workflow instead of publishing inconsistent metadata.
+- Scheduled runs automatically publish changes unless the repository variable `FDROID_AUTO_PUBLISH` is set to `false`.
+- Changes to `apps.json`, `scripts/**` or the synchronization workflow trigger validation on `main`. These push-triggered runs do not deploy the site; scheduled runs or explicit manual publication do.
+- Use `publish` to deploy manually. Use `force` to rebuild even when the source manifest is unchanged. Otherwise unchanged catalogues are skipped.
+- Add apps or modify package rules in `apps.json`. Legacy asset-pattern fields do not determine APK selection. Optional `signer_sha256` rules pin APK signing certificates.
+- Ensure each project publishes exactly one matching production APK in its latest official release. Filenames can change without requiring catalogue changes.
+- Prime Launcher Release and Stable APKs have different package IDs; switching between them requires intentional migration.
+- Keep fork-specific images in the configured store graphics directories to avoid publishing inherited upstream screenshots.
+- Signed catalogue artifacts contain no APKs or signing keys and may also be deployed manually.
+- Changing the repository signing key or canonical URL after distribution is a migration, not a routine update. Never expose signing secrets in logs.
+
+</details>
